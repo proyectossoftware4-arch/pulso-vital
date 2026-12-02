@@ -1,0 +1,37 @@
+/* ==========================================================================
+   css/tema.css
+   Variables de diseño: colores, tipografía, radios y sombras.
+   Cambiar un valor aquí cambia toda la aplicación.
+   Convención: cada objetivo de salud tiene su color (ver js/datos/perfiles.js).
+   ========================================================================== */
+:root {
+  /* Fondos */
+  --fondo:        #0B0E1E;
+  --superficie:   #161A33;
+  --superficie-2: #1F2547;
+  --borde:        #2C3366;
+
+  /* Texto */
+  --texto:        #F4F6FF;
+  --texto-suave:  #A3AAD1;
+
+  /* Colores fuertes (uno por objetivo) */
+  --coral:    #FF5C6C;
+  --violeta:  #9B6BFF;
+  --amarillo: #FFC53D;
+  --cian:     #12D6F0;
+  --azul:     #4F7CFF;
+  --verde:    #2EE59D;
+  --naranja:  #FF8A3D;
+
+  /* Degradados de marca */
+  --degradado:      linear-gradient(135deg, var(--coral), var(--violeta));
+  --degradado-agua: linear-gradient(135deg, var(--azul), var(--cian));
+
+  /* Forma */
+  --radio:     20px;
+  --radio-sm:  12px;
+  --sombra:    0 10px 30px rgba(0, 0, 0, .35);
+  --fuente:    system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --barra-nav: 72px;
+}

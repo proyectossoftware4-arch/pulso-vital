@@ -1,0 +1,179 @@
+/* ==========================================================================
+   css/componentes.css
+   Piezas reutilizables: encabezado, tarjetas, botones, anillos, barras,
+   navegación inferior, hoja deslizante (bottom sheet) y avisos (toast).
+   ========================================================================== */
+
+/* ---------- Encabezado ---------- */
+.encabezado {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: calc(18px + env(safe-area-inset-top)) 18px 14px;
+}
+.encabezado h1 { font-size: 1.45rem; font-weight: 800; }
+.encabezado p { color: var(--texto-suave); font-size: .9rem; margin-top: 2px; }
+.avatar {
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--degradado); font-weight: 800; font-size: 1.1rem; box-shadow: var(--sombra);
+}
+
+/* ---------- Tarjetas ---------- */
+.tarjeta {
+  background: var(--superficie); border: 1px solid var(--borde);
+  border-radius: var(--radio); padding: 16px; margin-bottom: 14px;
+}
+.tarjeta h2 { font-size: 1.05rem; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+.tarjeta-destacada { background: var(--degradado); border: none; box-shadow: var(--sombra); }
+.tarjeta-destacada .texto-suave { color: rgba(255,255,255,.85); }
+
+.titulo-seccion { font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+                  color: var(--texto-suave); margin: 20px 0 10px; }
+
+/* ---------- Botones ---------- */
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 14px 18px; border-radius: 999px; font-weight: 700;
+  background: var(--degradado); color: #fff; box-shadow: 0 6px 18px rgba(155,107,255,.35);
+  transition: transform .12s ease, filter .12s ease;
+}
+.boton:active { transform: scale(.96); }
+.boton:hover { filter: brightness(1.08); }
+.boton.ancho { width: 100%; }
+.boton.secundario { background: var(--superficie-2); box-shadow: none; border: 1px solid var(--borde); }
+.boton.peligro { background: var(--coral); box-shadow: none; }
+.boton:disabled { opacity: .45; pointer-events: none; }
+
+.boton-icono {
+  width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--superficie-2); border: 1px solid var(--borde); transition: transform .12s;
+}
+.boton-icono:active { transform: scale(.9); }
+
+/* Acciones rápidas del inicio */
+.acciones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.accion {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 4px;
+  border-radius: var(--radio-sm); background: var(--superficie); border: 1px solid var(--borde);
+  font-size: .75rem; font-weight: 700; transition: transform .12s;
+}
+.accion:active { transform: scale(.94); }
+.accion .burbuja { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; color: #fff; }
+
+/* ---------- Anillos de progreso (SVG) ---------- */
+.anillos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.anillo { position: relative; display: flex; flex-direction: column; align-items: center;
+          background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: 14px 8px; }
+.anillo > svg { width: 104px; height: 104px; transform: rotate(-90deg); }
+.anillo .pista { stroke: var(--superficie-2); }
+.anillo .progreso { transition: stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1); }
+.anillo .centro-anillo { position: absolute; top: 14px; width: 104px; height: 104px;
+                         display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.anillo .valor { font-size: 1.25rem; font-weight: 800; }
+.anillo .unidad { font-size: .7rem; color: var(--texto-suave); }
+.anillo .nombre { margin-top: 8px; font-weight: 700; font-size: .85rem; display: flex; gap: 6px; align-items: center; }
+
+/* ---------- Barras ---------- */
+.barra { height: 10px; border-radius: 99px; background: var(--superficie-2); overflow: hidden; }
+.barra > span { display: block; height: 100%; border-radius: 99px; transition: width .8s ease; }
+.fila-barra { margin-bottom: 12px; }
+.fila-barra .etiquetas { display: flex; justify-content: space-between; font-size: .85rem; margin-bottom: 6px; }
+
+/* ---------- Listas ---------- */
+.lista { list-style: none; }
+.lista li {
+  display: flex; align-items: center; gap: 12px; padding: 12px 0;
+  border-bottom: 1px solid var(--borde);
+}
+.lista li:last-child { border-bottom: none; }
+.lista .info { flex: 1; min-width: 0; }
+.lista .info strong { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lista .info small { color: var(--texto-suave); }
+.lista .cifra { font-weight: 800; white-space: nowrap; }
+.vacio { color: var(--texto-suave); text-align: center; padding: 18px 0; font-size: .9rem; }
+
+/* ---------- Chips (filtros y opciones) ---------- */
+.chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+.chip {
+  padding: 9px 14px; border-radius: 999px; background: var(--superficie-2); border: 1px solid var(--borde);
+  font-size: .85rem; font-weight: 700; white-space: nowrap;
+}
+.chip.activo { background: var(--texto); color: var(--fondo); border-color: var(--texto); }
+
+/* ---------- Campos de formulario ---------- */
+.campo { margin-bottom: 14px; }
+.campo label { display: block; font-size: .85rem; font-weight: 700; margin-bottom: 6px; color: var(--texto-suave); }
+.campo input, .campo select {
+  width: 100%; padding: 14px; border-radius: var(--radio-sm); font-size: 1rem;
+  background: var(--superficie-2); border: 2px solid var(--borde); outline: none;
+}
+.campo input:focus, .campo select:focus { border-color: var(--violeta); }
+.dos-columnas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.buscador { position: relative; }
+.buscador .icono { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--texto-suave); }
+.buscador input { padding-left: 44px; }
+
+/* Control deslizante con color */
+input[type="range"] { width: 100%; accent-color: var(--violeta); height: 32px; }
+
+/* Selector numérico grande (- 1 +) */
+.contador { display: flex; align-items: center; justify-content: center; gap: 22px; margin: 8px 0 16px; }
+.contador .numero { font-size: 2.4rem; font-weight: 800; min-width: 90px; text-align: center; }
+
+/* ---------- Opciones en tarjetas (objetivo, actividad) ---------- */
+.opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.opcion {
+  text-align: left; padding: 14px; border-radius: var(--radio-sm); background: var(--superficie-2);
+  border: 2px solid var(--borde); transition: transform .12s, border-color .12s;
+}
+.opcion:active { transform: scale(.97); }
+.opcion .burbuja { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 8px; color: #fff; }
+.opcion strong { display: block; font-size: .92rem; }
+.opcion small { color: var(--texto-suave); font-size: .75rem; }
+.opcion.activa { border-color: var(--texto); background: var(--superficie); box-shadow: var(--sombra); }
+
+/* ---------- Navegación inferior ---------- */
+.nav {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 460px; height: calc(var(--barra-nav) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  background: rgba(22, 26, 51, .92); backdrop-filter: blur(14px); border-top: 1px solid var(--borde); z-index: 20;
+}
+@media (min-width: 600px) { .nav { bottom: 24px; } }
+.nav button {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  font-size: .7rem; font-weight: 700; color: var(--texto-suave); transition: color .2s;
+}
+.nav button.activo { color: var(--texto); }
+.nav button.activo .icono { stroke: url(#degradado-icono); filter: drop-shadow(0 0 6px rgba(255,92,108,.6)); }
+
+/* ---------- Hoja deslizante (formularios rápidos) ---------- */
+.velo { position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 30; opacity: 0; pointer-events: none; transition: opacity .25s; }
+.velo.visible { opacity: 1; pointer-events: auto; }
+.hoja {
+  position: fixed; left: 50%; bottom: 0; width: 100%; max-width: 460px; max-height: 88dvh; overflow-y: auto;
+  transform: translate(-50%, 105%); visibility: hidden;
+  transition: transform .3s cubic-bezier(.2,.8,.2,1), visibility .3s;
+  background: var(--superficie); border-radius: 26px 26px 0 0; padding: 10px 18px calc(22px + env(safe-area-inset-bottom));
+  z-index: 31; border-top: 1px solid var(--borde);
+}
+.hoja.visible { transform: translate(-50%, 0); visibility: visible; }
+.hoja .agarre { width: 44px; height: 5px; border-radius: 99px; background: var(--borde); margin: 4px auto 14px; }
+.hoja h2 { font-size: 1.25rem; margin-bottom: 14px; }
+
+/* ---------- Aviso flotante ---------- */
+.aviso {
+  position: fixed; top: calc(16px + env(safe-area-inset-top)); left: 50%; transform: translate(-50%, calc(-100% - 40px));
+  background: var(--texto); color: var(--fondo); padding: 12px 18px; border-radius: 999px; font-weight: 700;
+  box-shadow: var(--sombra); z-index: 50; transition: transform .3s ease; display: flex; gap: 8px; align-items: center;
+  max-width: 90%; visibility: hidden;
+}
+.aviso.visible { transform: translate(-50%, 0); visibility: visible; }
+
+/* ---------- Celebración ---------- */
+.confeti { position: fixed; top: -12px; width: 9px; height: 14px; border-radius: 2px; z-index: 60;
+           animation: caer 1.6s ease-in forwards; pointer-events: none; }
+@keyframes caer { to { transform: translateY(105vh) rotate(720deg); opacity: .7; } }
+
+/* ---------- Aviso médico ---------- */
+.aviso-medico { font-size: .75rem; color: var(--texto-suave); text-align: center; padding: 10px 8px 0; line-height: 1.4; }

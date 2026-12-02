@@ -1,0 +1,48 @@
+/* ==========================================================================
+   css/base.css
+   Estilos generales: reinicio, cuerpo, marco de "teléfono" en computador.
+   Diseño "mobile first": se piensa para celular y se adapta al computador.
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: var(--fuente);
+  background: var(--fondo);
+  color: var(--texto);
+  min-height: 100dvh;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; border: none; background: none; }
+
+/* Contenedor de la app: ocupa toda la pantalla en celular */
+.app {
+  position: relative;
+  max-width: 460px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: var(--fondo);
+  padding-bottom: calc(var(--barra-nav) + 16px + env(safe-area-inset-bottom));
+}
+
+/* En computador se ve como un teléfono centrado */
+@media (min-width: 600px) {
+  body { background: radial-gradient(circle at 20% 10%, #23185A, #070912 60%); padding: 24px 0; }
+  .app { min-height: calc(100dvh - 48px); border-radius: 36px; box-shadow: 0 0 0 10px #1A1D33, var(--sombra); overflow: hidden; }
+  .nav { border-radius: 0 0 36px 36px; }
+}
+
+.contenido { padding: 0 18px; animation: aparecer .35s ease; }
+
+@keyframes aparecer { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+.icono { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2;
+         stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+.icono.grande { width: 30px; height: 30px; }
+
+.oculto { display: none !important; }
+.texto-suave { color: var(--texto-suave); }
+.centro { text-align: center; }

@@ -1,0 +1,2409 @@
+<!DOCTYPE html>
+<!--
+  Pulso Vital · Aplicación web progresiva (PWA) de salud y bienestar
+  Interfaz: HTML5 + CSS3        Lógica: JavaScript (ES2020, sin librerías)
+  Autor: Ian Alejandro Ramírez Salgar · Técnico en Programación de Software, TECMD
+
+  Orden de carga de los scripts (cada capa usa solo las anteriores):
+    1. datos   -> catálogos (alimentos, ejercicios, objetivos)
+    2. logica  -> cálculos, plan, almacenamiento y registro diario
+    3. ui      -> íconos, componentes y vistas
+    4. app.js  -> controlador que arranca todo
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B0E1E">
+  <meta name="description" content="Rastrea tu alimentación, actividad física, agua y sueño con un plan personalizado.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Pulso Vital</title>
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0ZGNUM2QyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzlCNkJGRiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgogIDxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEyIiBmaWxsPSJ1cmwoI2cpIi8+CiAgPHBhdGggZD0iTTI1NiA0MDAgTDEyMCAyNjQgYTcyIDcyIDAgMCAxIDEwMi0xMDIgTDI1NiAxOTYgbDM0LTM0IGE3MiA3MiAwIDAgMSAxMDIgMTAyIHoiCiAgICAgICAgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMwIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBvbHlsaW5lIHBvaW50cz0iMTEwLDI2MiAxOTAsMjYyIDIyMiwyMTQgMjYyLDMxNiAyOTYsMjQwIDQwMiwyNDAiCiAgICAgICAgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="data:image/png;base64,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">
+
+  <style>
+/* ==========================================================================
+   css/tema.css
+   Variables de diseño: colores, tipografía, radios y sombras.
+   Cambiar un valor aquí cambia toda la aplicación.
+   Convención: cada objetivo de salud tiene su color (ver js/datos/perfiles.js).
+   ========================================================================== */
+:root {
+  /* Fondos */
+  --fondo:        #0B0E1E;
+  --superficie:   #161A33;
+  --superficie-2: #1F2547;
+  --borde:        #2C3366;
+
+  /* Texto */
+  --texto:        #F4F6FF;
+  --texto-suave:  #A3AAD1;
+
+  /* Colores fuertes (uno por objetivo) */
+  --coral:    #FF5C6C;
+  --violeta:  #9B6BFF;
+  --amarillo: #FFC53D;
+  --cian:     #12D6F0;
+  --azul:     #4F7CFF;
+  --verde:    #2EE59D;
+  --naranja:  #FF8A3D;
+
+  /* Degradados de marca */
+  --degradado:      linear-gradient(135deg, var(--coral), var(--violeta));
+  --degradado-agua: linear-gradient(135deg, var(--azul), var(--cian));
+
+  /* Forma */
+  --radio:     20px;
+  --radio-sm:  12px;
+  --sombra:    0 10px 30px rgba(0, 0, 0, .35);
+  --fuente:    system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --barra-nav: 72px;
+}
+
+</style>
+  <style>
+/* ==========================================================================
+   css/base.css
+   Estilos generales: reinicio, cuerpo, marco de "teléfono" en computador.
+   Diseño "mobile first": se piensa para celular y se adapta al computador.
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: var(--fuente);
+  background: var(--fondo);
+  color: var(--texto);
+  min-height: 100dvh;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; border: none; background: none; }
+
+/* Contenedor de la app: ocupa toda la pantalla en celular */
+.app {
+  position: relative;
+  max-width: 460px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: var(--fondo);
+  padding-bottom: calc(var(--barra-nav) + 16px + env(safe-area-inset-bottom));
+}
+
+/* En computador se ve como un teléfono centrado */
+@media (min-width: 600px) {
+  body { background: radial-gradient(circle at 20% 10%, #23185A, #070912 60%); padding: 24px 0; }
+  .app { min-height: calc(100dvh - 48px); border-radius: 36px; box-shadow: 0 0 0 10px #1A1D33, var(--sombra); overflow: hidden; }
+  .nav { border-radius: 0 0 36px 36px; }
+}
+
+.contenido { padding: 0 18px; animation: aparecer .35s ease; }
+
+@keyframes aparecer { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+.icono { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2;
+         stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+.icono.grande { width: 30px; height: 30px; }
+
+.oculto { display: none !important; }
+.texto-suave { color: var(--texto-suave); }
+.centro { text-align: center; }
+
+</style>
+  <style>
+/* ==========================================================================
+   css/componentes.css
+   Piezas reutilizables: encabezado, tarjetas, botones, anillos, barras,
+   navegación inferior, hoja deslizante (bottom sheet) y avisos (toast).
+   ========================================================================== */
+
+/* ---------- Encabezado ---------- */
+.encabezado {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: calc(18px + env(safe-area-inset-top)) 18px 14px;
+}
+.encabezado h1 { font-size: 1.45rem; font-weight: 800; }
+.encabezado p { color: var(--texto-suave); font-size: .9rem; margin-top: 2px; }
+.avatar {
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--degradado); font-weight: 800; font-size: 1.1rem; box-shadow: var(--sombra);
+}
+
+/* ---------- Tarjetas ---------- */
+.tarjeta {
+  background: var(--superficie); border: 1px solid var(--borde);
+  border-radius: var(--radio); padding: 16px; margin-bottom: 14px;
+}
+.tarjeta h2 { font-size: 1.05rem; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+.tarjeta-destacada { background: var(--degradado); border: none; box-shadow: var(--sombra); }
+.tarjeta-destacada .texto-suave { color: rgba(255,255,255,.85); }
+
+.titulo-seccion { font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+                  color: var(--texto-suave); margin: 20px 0 10px; }
+
+/* ---------- Botones ---------- */
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 14px 18px; border-radius: 999px; font-weight: 700;
+  background: var(--degradado); color: #fff; box-shadow: 0 6px 18px rgba(155,107,255,.35);
+  transition: transform .12s ease, filter .12s ease;
+}
+.boton:active { transform: scale(.96); }
+.boton:hover { filter: brightness(1.08); }
+.boton.ancho { width: 100%; }
+.boton.secundario { background: var(--superficie-2); box-shadow: none; border: 1px solid var(--borde); }
+.boton.peligro { background: var(--coral); box-shadow: none; }
+.boton:disabled { opacity: .45; pointer-events: none; }
+
+.boton-icono {
+  width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--superficie-2); border: 1px solid var(--borde); transition: transform .12s;
+}
+.boton-icono:active { transform: scale(.9); }
+
+/* Acciones rápidas del inicio */
+.acciones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.accion {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 4px;
+  border-radius: var(--radio-sm); background: var(--superficie); border: 1px solid var(--borde);
+  font-size: .75rem; font-weight: 700; transition: transform .12s;
+}
+.accion:active { transform: scale(.94); }
+.accion .burbuja { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; color: #fff; }
+
+/* ---------- Anillos de progreso (SVG) ---------- */
+.anillos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.anillo { position: relative; display: flex; flex-direction: column; align-items: center;
+          background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: 14px 8px; }
+.anillo > svg { width: 104px; height: 104px; transform: rotate(-90deg); }
+.anillo .pista { stroke: var(--superficie-2); }
+.anillo .progreso { transition: stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1); }
+.anillo .centro-anillo { position: absolute; top: 14px; width: 104px; height: 104px;
+                         display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.anillo .valor { font-size: 1.25rem; font-weight: 800; }
+.anillo .unidad { font-size: .7rem; color: var(--texto-suave); }
+.anillo .nombre { margin-top: 8px; font-weight: 700; font-size: .85rem; display: flex; gap: 6px; align-items: center; }
+
+/* ---------- Barras ---------- */
+.barra { height: 10px; border-radius: 99px; background: var(--superficie-2); overflow: hidden; }
+.barra > span { display: block; height: 100%; border-radius: 99px; transition: width .8s ease; }
+.fila-barra { margin-bottom: 12px; }
+.fila-barra .etiquetas { display: flex; justify-content: space-between; font-size: .85rem; margin-bottom: 6px; }
+
+/* ---------- Listas ---------- */
+.lista { list-style: none; }
+.lista li {
+  display: flex; align-items: center; gap: 12px; padding: 12px 0;
+  border-bottom: 1px solid var(--borde);
+}
+.lista li:last-child { border-bottom: none; }
+.lista .info { flex: 1; min-width: 0; }
+.lista .info strong { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lista .info small { color: var(--texto-suave); }
+.lista .cifra { font-weight: 800; white-space: nowrap; }
+.vacio { color: var(--texto-suave); text-align: center; padding: 18px 0; font-size: .9rem; }
+
+/* ---------- Chips (filtros y opciones) ---------- */
+.chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+.chip {
+  padding: 9px 14px; border-radius: 999px; background: var(--superficie-2); border: 1px solid var(--borde);
+  font-size: .85rem; font-weight: 700; white-space: nowrap;
+}
+.chip.activo { background: var(--texto); color: var(--fondo); border-color: var(--texto); }
+
+/* ---------- Campos de formulario ---------- */
+.campo { margin-bottom: 14px; }
+.campo label { display: block; font-size: .85rem; font-weight: 700; margin-bottom: 6px; color: var(--texto-suave); }
+.campo input, .campo select {
+  width: 100%; padding: 14px; border-radius: var(--radio-sm); font-size: 1rem;
+  background: var(--superficie-2); border: 2px solid var(--borde); outline: none;
+}
+.campo input:focus, .campo select:focus { border-color: var(--violeta); }
+.dos-columnas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.buscador { position: relative; }
+.buscador .icono { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--texto-suave); }
+.buscador input { padding-left: 44px; }
+
+/* Control deslizante con color */
+input[type="range"] { width: 100%; accent-color: var(--violeta); height: 32px; }
+
+/* Selector numérico grande (- 1 +) */
+.contador { display: flex; align-items: center; justify-content: center; gap: 22px; margin: 8px 0 16px; }
+.contador .numero { font-size: 2.4rem; font-weight: 800; min-width: 90px; text-align: center; }
+
+/* ---------- Opciones en tarjetas (objetivo, actividad) ---------- */
+.opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.opcion {
+  text-align: left; padding: 14px; border-radius: var(--radio-sm); background: var(--superficie-2);
+  border: 2px solid var(--borde); transition: transform .12s, border-color .12s;
+}
+.opcion:active { transform: scale(.97); }
+.opcion .burbuja { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 8px; color: #fff; }
+.opcion strong { display: block; font-size: .92rem; }
+.opcion small { color: var(--texto-suave); font-size: .75rem; }
+.opcion.activa { border-color: var(--texto); background: var(--superficie); box-shadow: var(--sombra); }
+
+/* ---------- Navegación inferior ---------- */
+.nav {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 460px; height: calc(var(--barra-nav) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  background: rgba(22, 26, 51, .92); backdrop-filter: blur(14px); border-top: 1px solid var(--borde); z-index: 20;
+}
+@media (min-width: 600px) { .nav { bottom: 24px; } }
+.nav button {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  font-size: .7rem; font-weight: 700; color: var(--texto-suave); transition: color .2s;
+}
+.nav button.activo { color: var(--texto); }
+.nav button.activo .icono { stroke: url(#degradado-icono); filter: drop-shadow(0 0 6px rgba(255,92,108,.6)); }
+
+/* ---------- Hoja deslizante (formularios rápidos) ---------- */
+.velo { position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 30; opacity: 0; pointer-events: none; transition: opacity .25s; }
+.velo.visible { opacity: 1; pointer-events: auto; }
+.hoja {
+  position: fixed; left: 50%; bottom: 0; width: 100%; max-width: 460px; max-height: 88dvh; overflow-y: auto;
+  transform: translate(-50%, 105%); visibility: hidden;
+  transition: transform .3s cubic-bezier(.2,.8,.2,1), visibility .3s;
+  background: var(--superficie); border-radius: 26px 26px 0 0; padding: 10px 18px calc(22px + env(safe-area-inset-bottom));
+  z-index: 31; border-top: 1px solid var(--borde);
+}
+.hoja.visible { transform: translate(-50%, 0); visibility: visible; }
+.hoja .agarre { width: 44px; height: 5px; border-radius: 99px; background: var(--borde); margin: 4px auto 14px; }
+.hoja h2 { font-size: 1.25rem; margin-bottom: 14px; }
+
+/* ---------- Aviso flotante ---------- */
+.aviso {
+  position: fixed; top: calc(16px + env(safe-area-inset-top)); left: 50%; transform: translate(-50%, calc(-100% - 40px));
+  background: var(--texto); color: var(--fondo); padding: 12px 18px; border-radius: 999px; font-weight: 700;
+  box-shadow: var(--sombra); z-index: 50; transition: transform .3s ease; display: flex; gap: 8px; align-items: center;
+  max-width: 90%; visibility: hidden;
+}
+.aviso.visible { transform: translate(-50%, 0); visibility: visible; }
+
+/* ---------- Celebración ---------- */
+.confeti { position: fixed; top: -12px; width: 9px; height: 14px; border-radius: 2px; z-index: 60;
+           animation: caer 1.6s ease-in forwards; pointer-events: none; }
+@keyframes caer { to { transform: translateY(105vh) rotate(720deg); opacity: .7; } }
+
+/* ---------- Aviso médico ---------- */
+.aviso-medico { font-size: .75rem; color: var(--texto-suave); text-align: center; padding: 10px 8px 0; line-height: 1.4; }
+
+</style>
+  <style>
+/* ==========================================================================
+   css/vistas.css
+   Estilos propios de cada pantalla.
+   ========================================================================== */
+
+/* ---------- Bienvenida (configuración inicial) ---------- */
+.bienvenida { padding: calc(30px + env(safe-area-inset-top)) 20px 30px; }
+.logo { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+.logo .marca { width: 52px; height: 52px; border-radius: 16px; background: var(--degradado);
+               display: grid; place-items: center; box-shadow: var(--sombra); animation: latido 1.6s infinite; }
+.logo h1 { font-size: 1.6rem; font-weight: 900; }
+@keyframes latido { 0%,100% { transform: scale(1); } 15% { transform: scale(1.1); } 30% { transform: scale(1); } }
+
+.pasos { display: flex; gap: 6px; margin-bottom: 20px; }
+.pasos span { flex: 1; height: 6px; border-radius: 99px; background: var(--superficie-2); transition: background .3s; }
+.pasos span.hecho { background: var(--degradado); }
+.paso h2 { font-size: 1.35rem; margin-bottom: 4px; }
+.paso > p { color: var(--texto-suave); margin-bottom: 18px; }
+.botones-paso { display: flex; gap: 10px; margin-top: 18px; }
+.botones-paso .boton { flex: 1; }
+
+.selector-sexo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* ---------- Inicio ---------- */
+.resumen-kcal { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.resumen-kcal .grande { font-size: 2.3rem; font-weight: 900; line-height: 1; }
+.ecuacion { display: flex; justify-content: space-between; margin-top: 14px; font-size: .8rem; text-align: center; }
+.ecuacion strong { display: block; font-size: 1.05rem; }
+
+.consejo { display: flex; gap: 12px; align-items: flex-start; }
+.consejo .burbuja { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; flex-shrink: 0; }
+
+/* Vasos de agua */
+.vasos { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 14px; }
+.vaso { width: 26px; height: 34px; border: 2px solid var(--azul); border-radius: 4px 4px 8px 8px; position: relative; overflow: hidden; }
+.vaso.lleno::after { content: ""; position: absolute; inset: 30% 0 0; background: var(--degradado-agua); animation: llenar .4s ease; }
+@keyframes llenar { from { transform: translateY(100%); } }
+
+/* ---------- Comida ---------- */
+.alimentos-resultado { max-height: 240px; overflow-y: auto; margin-top: 10px; }
+.alimento-opcion { width: 100%; text-align: left; display: flex; justify-content: space-between; align-items: center;
+                   padding: 12px; border-radius: var(--radio-sm); margin-bottom: 6px; background: var(--superficie-2); }
+.alimento-opcion.activa { outline: 2px solid var(--violeta); }
+.punto-grupo { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+.macros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center; }
+.macro strong { display: block; font-size: 1.1rem; }
+.macro small { color: var(--texto-suave); font-size: .75rem; }
+.macro .barra { margin-top: 6px; height: 6px; }
+
+/* ---------- Actividad ---------- */
+.estimado { text-align: center; padding: 14px; border-radius: var(--radio-sm); background: var(--superficie-2); margin-bottom: 14px; }
+.estimado strong { font-size: 1.8rem; color: var(--naranja); }
+
+/* ---------- Plan ---------- */
+.escala-imc { position: relative; height: 12px; border-radius: 99px; margin: 22px 0 6px;
+              background: linear-gradient(90deg, var(--cian) 0 14%, var(--verde) 14% 40%, var(--amarillo) 40% 60%, var(--coral) 60%); }
+.escala-imc .marcador { position: absolute; top: -8px; width: 4px; height: 28px; border-radius: 4px; background: #fff;
+                         box-shadow: 0 0 10px #fff; transform: translateX(-50%); transition: left 1s ease; }
+.escala-etiquetas { display: flex; justify-content: space-between; font-size: .7rem; color: var(--texto-suave); }
+
+.metas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.meta { background: var(--superficie-2); border-radius: var(--radio-sm); padding: 12px; }
+.meta .icono { margin-bottom: 6px; }
+.meta strong { display: block; font-size: 1.2rem; }
+.meta small { color: var(--texto-suave); font-size: .75rem; }
+
+.etiquetas-comida { display: flex; flex-wrap: wrap; gap: 8px; }
+.etiqueta-comida { padding: 7px 12px; border-radius: 999px; font-size: .82rem; font-weight: 700; }
+.etiqueta-comida.si { background: rgba(46,229,157,.15); color: var(--verde); border: 1px solid rgba(46,229,157,.4); }
+.etiqueta-comida.no { background: rgba(255,92,108,.12); color: var(--coral); border: 1px solid rgba(255,92,108,.4); }
+
+.consejos li { display: flex; gap: 10px; padding: 8px 0; font-size: .92rem; line-height: 1.4; }
+.consejos .icono { color: var(--verde); margin-top: 1px; }
+
+/* ---------- Progreso ---------- */
+.grafica { display: flex; align-items: flex-end; gap: 8px; height: 160px; padding-top: 10px; position: relative; }
+.grafica .columna { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 6px; }
+.grafica .pilar { width: 100%; max-width: 30px; border-radius: 8px 8px 4px 4px; transition: height .9s cubic-bezier(.2,.8,.2,1); min-height: 3px; }
+.grafica .dia { font-size: .7rem; color: var(--texto-suave); font-weight: 700; }
+.grafica .linea-meta { position: absolute; left: 0; right: 0; border-top: 2px dashed var(--texto-suave); opacity: .6; }
+.grafica .linea-meta span { position: absolute; right: 0; top: -18px; font-size: .65rem; color: var(--texto-suave); }
+
+.estadisticas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center; }
+.estadisticas strong { display: block; font-size: 1.4rem; }
+.estadisticas small { font-size: .72rem; color: var(--texto-suave); }
+
+</style>
+</head>
+<body>
+  <!-- Degradado reutilizable para el ícono activo de la barra inferior -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs><linearGradient id="degradado-icono" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF5C6C"/><stop offset="1" stop-color="#9B6BFF"/></linearGradient></defs>
+  </svg>
+
+  <!--
+    Respaldo SIN JavaScript: algunos visores (vista previa de WhatsApp en iPhone,
+    app Archivos) muestran el HTML pero no ejecutan JavaScript. En ese caso se ve
+    este mensaje con el enlace web. Cuando JavaScript sí corre, app.js lo elimina.
+  -->
+  <div id="sin-js" style="max-width:460px;margin:0 auto;padding:40px 24px;font-family:system-ui,sans-serif;color:#F4F6FF;text-align:center">
+    <div style="width:72px;height:72px;margin:0 auto 18px;border-radius:20px;background:linear-gradient(135deg,#FF5C6C,#9B6BFF)"></div>
+    <h1 style="font-size:26px;margin-bottom:10px">Pulso Vital</h1>
+    <p style="color:#A3AAD1;line-height:1.5;margin-bottom:22px">Este visor no puede ejecutar la aplicación.<br>Ábrela en el navegador tocando el botón:</p>
+    <a id="enlace-web" href="https://proyectossoftware4-arch.github.io/pulso-vital/" style="display:inline-block;padding:16px 26px;border-radius:999px;background:linear-gradient(135deg,#FF5C6C,#9B6BFF);color:#fff;font-weight:700;text-decoration:none">Abrir Pulso Vital</a>
+    <p style="color:#A3AAD1;font-size:13px;margin-top:22px;line-height:1.5">En Android también puedes abrir este archivo con Chrome.</p>
+  </div>
+
+  <div class="app">
+    <div id="pantalla"></div>                      <!-- aquí se pinta cada vista -->
+    <nav id="nav" class="nav oculto" aria-label="Navegación principal"></nav>
+  </div>
+
+  <div id="velo" class="velo"></div>                <!-- fondo oscuro de la hoja -->
+  <div id="hoja" class="hoja" role="dialog" aria-modal="true"></div>
+  <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+
+  <!-- 1. Datos -->
+  <script>
+/* ===== js/datos/alimentos.js ===== */
+/**
+ * @file js/datos/alimentos.js
+ * @module Datos.Alimentos
+ *
+ * Catálogo de alimentos comunes en Colombia con sus valores nutricionales
+ * POR PORCIÓN. Los valores son aproximados (tablas de composición de
+ * alimentos de referencia) y sirven para estimar, no para diagnosticar.
+ *
+ * Estructura de cada alimento:
+ *   id        {string} identificador único
+ *   nombre    {string} nombre que ve el usuario
+ *   porcion   {string} descripción de la porción
+ *   kcal      {number} kilocalorías por porción
+ *   proteina  {number} gramos de proteína
+ *   carbos    {number} gramos de carbohidratos
+ *   grasa     {number} gramos de grasa
+ *   grupo     {string} proteina | cereal | fruta | verdura | lacteo | grasa | comida | bebida | dulce
+ */
+window.App = window.App || {};
+
+App.Alimentos = Object.freeze([
+  // --- Proteínas ---
+  { id: "huevo",     nombre: "Huevo",                 porcion: "1 unidad",      kcal: 78,  proteina: 6,  carbos: 1,  grasa: 5,  grupo: "proteina" },
+  { id: "pollo",     nombre: "Pechuga de pollo",      porcion: "150 g",         kcal: 248, proteina: 46, carbos: 0,  grasa: 5,  grupo: "proteina" },
+  { id: "carne",     nombre: "Carne de res",          porcion: "150 g",         kcal: 375, proteina: 39, carbos: 0,  grasa: 24, grupo: "proteina" },
+  { id: "pescado",   nombre: "Pescado (tilapia)",     porcion: "150 g",         kcal: 192, proteina: 39, carbos: 0,  grasa: 4,  grupo: "proteina" },
+  { id: "atun",      nombre: "Atún en agua",          porcion: "1 lata (120 g)",kcal: 130, proteina: 28, carbos: 0,  grasa: 1,  grupo: "proteina" },
+  { id: "frijoles",  nombre: "Fríjoles",              porcion: "1 taza",        kcal: 225, proteina: 15, carbos: 40, grasa: 1,  grupo: "proteina" },
+  { id: "lentejas",  nombre: "Lentejas",              porcion: "1 taza",        kcal: 230, proteina: 18, carbos: 40, grasa: 1,  grupo: "proteina" },
+
+  // --- Cereales y tubérculos ---
+  { id: "arepa",     nombre: "Arepa de maíz",         porcion: "1 unidad",      kcal: 180, proteina: 4,  carbos: 30, grasa: 5,  grupo: "cereal" },
+  { id: "arroz",     nombre: "Arroz blanco",          porcion: "1 taza",        kcal: 205, proteina: 4,  carbos: 45, grasa: 0,  grupo: "cereal" },
+  { id: "pan",       nombre: "Pan tajado",            porcion: "1 tajada",      kcal: 80,  proteina: 3,  carbos: 14, grasa: 1,  grupo: "cereal" },
+  { id: "avena",     nombre: "Avena en hojuelas",     porcion: "1/2 taza seca", kcal: 150, proteina: 5,  carbos: 27, grasa: 3,  grupo: "cereal" },
+  { id: "papa",      nombre: "Papa cocida",           porcion: "1 mediana",     kcal: 160, proteina: 4,  carbos: 37, grasa: 0,  grupo: "cereal" },
+  { id: "platano",   nombre: "Plátano maduro cocido", porcion: "1 unidad",      kcal: 220, proteina: 2,  carbos: 57, grasa: 0,  grupo: "cereal" },
+  { id: "patacon",   nombre: "Patacones",             porcion: "2 unidades",    kcal: 230, proteina: 1,  carbos: 30, grasa: 12, grupo: "cereal" },
+  { id: "yuca",      nombre: "Yuca cocida",           porcion: "1 taza",        kcal: 330, proteina: 3,  carbos: 78, grasa: 1,  grupo: "cereal" },
+
+  // --- Frutas y verduras ---
+  { id: "banano",    nombre: "Banano",                porcion: "1 unidad",      kcal: 105, proteina: 1,  carbos: 27, grasa: 0,  grupo: "fruta" },
+  { id: "manzana",   nombre: "Manzana",               porcion: "1 unidad",      kcal: 95,  proteina: 0,  carbos: 25, grasa: 0,  grupo: "fruta" },
+  { id: "mango",     nombre: "Mango",                 porcion: "1 taza",        kcal: 100, proteina: 1,  carbos: 25, grasa: 1,  grupo: "fruta" },
+  { id: "papaya",    nombre: "Papaya",                porcion: "1 taza",        kcal: 60,  proteina: 1,  carbos: 15, grasa: 0,  grupo: "fruta" },
+  { id: "ensalada",  nombre: "Ensalada verde",        porcion: "1 taza",        kcal: 20,  proteina: 1,  carbos: 4,  grasa: 0,  grupo: "verdura" },
+  { id: "verduras",  nombre: "Verduras al vapor",     porcion: "1 taza",        kcal: 55,  proteina: 3,  carbos: 11, grasa: 0,  grupo: "verdura" },
+
+  // --- Lácteos ---
+  { id: "leche",     nombre: "Leche entera",          porcion: "1 vaso",        kcal: 150, proteina: 8,  carbos: 12, grasa: 8,  grupo: "lacteo" },
+  { id: "yogur",     nombre: "Yogur natural",         porcion: "1 vaso",        kcal: 150, proteina: 9,  carbos: 17, grasa: 5,  grupo: "lacteo" },
+  { id: "queso",     nombre: "Queso campesino",       porcion: "1 tajada (30 g)",kcal: 90, proteina: 6,  carbos: 1,  grasa: 7,  grupo: "lacteo" },
+
+  // --- Grasas saludables ---
+  { id: "aguacate",  nombre: "Aguacate",              porcion: "1/2 unidad",    kcal: 160, proteina: 2,  carbos: 9,  grasa: 15, grupo: "grasa" },
+  { id: "mani",      nombre: "Maní / almendras",      porcion: "1 puñado (30 g)",kcal: 170,proteina: 7,  carbos: 6,  grasa: 14, grupo: "grasa" },
+
+  // --- Comidas típicas ---
+  { id: "sancocho",  nombre: "Sancocho",              porcion: "1 plato",       kcal: 400, proteina: 25, carbos: 45, grasa: 12, grupo: "comida" },
+  { id: "bandeja",   nombre: "Bandeja paisa",         porcion: "1 plato",       kcal: 1100,proteina: 50, carbos: 100,grasa: 55, grupo: "comida" },
+  { id: "empanada",  nombre: "Empanada",              porcion: "1 unidad",      kcal: 250, proteina: 6,  carbos: 25, grasa: 14, grupo: "comida" },
+  { id: "almojabana",nombre: "Almojábana",            porcion: "1 unidad",      kcal: 200, proteina: 7,  carbos: 22, grasa: 9,  grupo: "comida" },
+  { id: "bunuelo",   nombre: "Buñuelo",               porcion: "1 unidad",      kcal: 180, proteina: 5,  carbos: 15, grasa: 11, grupo: "comida" },
+
+  // --- Bebidas y dulces ---
+  { id: "cafe",      nombre: "Café con azúcar",       porcion: "1 pocillo",     kcal: 40,  proteina: 0,  carbos: 10, grasa: 0,  grupo: "bebida" },
+  { id: "chocolate", nombre: "Chocolate en leche",    porcion: "1 taza",        kcal: 190, proteina: 8,  carbos: 25, grasa: 7,  grupo: "bebida" },
+  { id: "jugo",      nombre: "Jugo natural con azúcar",porcion: "1 vaso",       kcal: 140, proteina: 1,  carbos: 34, grasa: 0,  grupo: "bebida" },
+  { id: "gaseosa",   nombre: "Gaseosa",               porcion: "350 ml",        kcal: 150, proteina: 0,  carbos: 39, grasa: 0,  grupo: "bebida" },
+  { id: "galletas",  nombre: "Galletas dulces",       porcion: "1 paquete",     kcal: 140, proteina: 2,  carbos: 20, grasa: 6,  grupo: "dulce" },
+]);
+
+</script>
+  <script>
+/* ===== js/datos/ejercicios.js ===== */
+/**
+ * @file js/datos/ejercicios.js
+ * @module Datos.Ejercicios
+ *
+ * Actividades físicas con su valor MET (equivalente metabólico).
+ * 1 MET = energía que gasta el cuerpo en reposo.
+ * Fuente de los valores: Compendium of Physical Activities (Ainsworth et al.).
+ *
+ * Fórmula usada en logica/calculos.js:
+ *   kcal quemadas = MET × peso (kg) × horas
+ *
+ * conDistancia: true si tiene sentido registrar kilómetros.
+ */
+window.App = window.App || {};
+
+App.Ejercicios = Object.freeze([
+  { id: "caminar",  nombre: "Caminar",          met: 3.5,  conDistancia: true,  icono: "caminar" },
+  { id: "trotar",   nombre: "Trotar",           met: 7.0,  conDistancia: true,  icono: "correr" },
+  { id: "correr",   nombre: "Correr",           met: 9.8,  conDistancia: true,  icono: "correr" },
+  { id: "bici",     nombre: "Bicicleta",        met: 7.5,  conDistancia: true,  icono: "bici" },
+  { id: "pesas",    nombre: "Gimnasio / pesas", met: 5.0,  conDistancia: false, icono: "pesa" },
+  { id: "futbol",   nombre: "Fútbol",           met: 7.0,  conDistancia: false, icono: "balon" },
+  { id: "natacion", nombre: "Natación",         met: 6.0,  conDistancia: false, icono: "ola" },
+  { id: "baile",    nombre: "Baile",            met: 5.0,  conDistancia: false, icono: "musica" },
+  { id: "hiit",     nombre: "Entrenamiento HIIT",met: 8.0, conDistancia: false, icono: "rayo" },
+  { id: "yoga",     nombre: "Yoga / estiramiento",met: 2.5,conDistancia: false, icono: "hoja" },
+]);
+
+</script>
+  <script>
+/* ===== js/datos/perfiles.js ===== */
+/**
+ * @file js/datos/perfiles.js
+ * @module Datos.Perfiles
+ *
+ * Opciones de los formularios y reglas de cada OBJETIVO de salud.
+ * La lógica (logica/plan.js) lee estas reglas para armar el plan del
+ * usuario. Cambiar un número aquí cambia las recomendaciones sin tocar
+ * el código.
+ */
+window.App = window.App || {};
+
+App.Perfiles = Object.freeze({
+  /**
+   * Nivel de actividad → factor que multiplica la tasa metabólica basal.
+   * Factores de Harris-Benedict / Mifflin-St Jeor, de uso estándar.
+   */
+  niveles: [
+    { id: "sedentario", nombre: "Sedentario",  detalle: "Poco o nada de ejercicio",     factor: 1.2 },
+    { id: "ligero",     nombre: "Ligero",      detalle: "Ejercicio 1 a 3 días/semana",  factor: 1.375 },
+    { id: "moderado",   nombre: "Moderado",    detalle: "Ejercicio 3 a 5 días/semana",  factor: 1.55 },
+    { id: "alto",       nombre: "Alto",        detalle: "Ejercicio 6 a 7 días/semana",  factor: 1.725 },
+    { id: "atleta",     nombre: "Atleta",      detalle: "Entrena 2 veces al día",       factor: 1.9 },
+  ],
+
+  /**
+   * Objetivos de salud.
+   *   ajusteKcal     -> kcal que se suman (o restan) al gasto diario
+   *   proteinaPorKg  -> gramos de proteína por kg de peso corporal
+   *   kmDiarios      -> distancia diaria sugerida (caminar o trotar)
+   *   color          -> variable CSS del color del objetivo
+   *   comer / evitar -> ids de App.Alimentos recomendados y a moderar
+   *   consejos       -> textos que se muestran en la pestaña Plan
+   */
+  objetivos: [
+    {
+      id: "perder", nombre: "Bajar de peso", icono: "fuego", color: "--coral",
+      ajusteKcal: -500, proteinaPorKg: 1.6, kmDiarios: 5,
+      comer: ["pollo", "pescado", "huevo", "lentejas", "ensalada", "verduras", "papaya", "avena"],
+      evitar: ["gaseosa", "bandeja", "bunuelo", "galletas", "jugo"],
+      consejos: [
+        "Un déficit de 500 kcal al día equivale a bajar cerca de medio kilo por semana.",
+        "Llena la mitad del plato con verduras: llenan y aportan pocas calorías.",
+        "Cambia la gaseosa por agua: son unas 150 kcal menos por botella.",
+        "Camina después de almorzar: 20 minutos ayudan a controlar el azúcar en sangre.",
+      ],
+    },
+    {
+      id: "musculo", nombre: "Ganar músculo", icono: "pesa", color: "--violeta",
+      ajusteKcal: 300, proteinaPorKg: 1.8, kmDiarios: 3,
+      comer: ["pollo", "carne", "huevo", "atun", "frijoles", "arroz", "avena", "leche", "mani"],
+      evitar: ["gaseosa", "galletas"],
+      consejos: [
+        "Reparte la proteína en 4 comidas: el cuerpo la aprovecha mejor.",
+        "Entrena fuerza de 3 a 5 días por semana, con cargas que suban poco a poco.",
+        "El músculo crece mientras duermes: apunta a 8 horas.",
+        "Come algo con proteína y carbohidrato en la hora siguiente al entrenamiento.",
+      ],
+    },
+    {
+      id: "rendimiento", nombre: "Alto rendimiento", icono: "rayo", color: "--amarillo",
+      ajusteKcal: 200, proteinaPorKg: 1.6, kmDiarios: 8,
+      comer: ["arroz", "avena", "banano", "pollo", "pescado", "papa", "huevo", "yogur"],
+      evitar: ["bandeja", "gaseosa", "empanada"],
+      consejos: [
+        "Los carbohidratos son tu combustible: no los elimines en días de entreno fuerte.",
+        "Hidrátate antes, durante y después: pesa tu cuerpo antes y después de entrenar.",
+        "Incluye 1 o 2 días de descanso activo por semana para evitar lesiones.",
+        "Un banano 30 minutos antes de entrenar da energía rápida.",
+      ],
+    },
+    {
+      id: "energia", nombre: "Más energía", icono: "sol", color: "--cian",
+      ajusteKcal: 0, proteinaPorKg: 1.2, kmDiarios: 4,
+      comer: ["avena", "huevo", "banano", "mani", "frijoles", "yogur", "manzana"],
+      evitar: ["gaseosa", "galletas", "bunuelo", "cafe"],
+      consejos: [
+        "Desayuna con proteína: evita el bajón de media mañana.",
+        "Sal al sol 10 minutos al despertar: ajusta tu reloj biológico.",
+        "Muévete 5 minutos cada hora si estudias o trabajas sentado.",
+        "Limita el café después de las 2 p. m.",
+      ],
+    },
+    {
+      id: "dormir", nombre: "Dormir mejor", icono: "luna", color: "--azul",
+      ajusteKcal: 0, proteinaPorKg: 1.0, kmDiarios: 3,
+      comer: ["banano", "leche", "avena", "pescado", "mani", "yogur"],
+      evitar: ["cafe", "chocolate", "gaseosa", "bandeja"],
+      consejos: [
+        "Acuéstate y levántate a la misma hora, incluso el fin de semana.",
+        "Nada de cafeína en las 6 horas antes de dormir.",
+        "Deja el celular 30 minutos antes de acostarte.",
+        "Haz ejercicio, pero termina al menos 3 horas antes de dormir.",
+      ],
+    },
+    {
+      id: "mantener", nombre: "Mantener mi salud", icono: "corazon", color: "--verde",
+      ajusteKcal: 0, proteinaPorKg: 1.0, kmDiarios: 4,
+      comer: ["verduras", "pescado", "frijoles", "manzana", "papaya", "huevo", "aguacate"],
+      evitar: ["gaseosa", "bandeja", "galletas"],
+      consejos: [
+        "La OMS recomienda de 150 a 300 minutos de actividad moderada por semana.",
+        "Come 5 porciones de frutas y verduras al día.",
+        "Toma agua aunque no tengas sed.",
+        "Hazte un chequeo médico al menos una vez al año.",
+      ],
+    },
+  ],
+});
+
+</script>
+  <!-- 2. Lógica -->
+  <script>
+/* ===== js/logica/calculos.js ===== */
+/**
+ * @file js/logica/calculos.js
+ * @module Logica.Calculos
+ *
+ * Fórmulas de salud. TODAS son funciones puras: reciben números y
+ * retornan números, sin leer ni modificar nada externo. Por eso se
+ * pueden probar de forma automática (ver pruebas/calculos.test.js).
+ *
+ * Referencias:
+ *   - IMC y categorías: Organización Mundial de la Salud (OMS).
+ *   - Tasa metabólica basal: ecuación de Mifflin-St Jeor (1990).
+ *   - Calorías por ejercicio: Compendium of Physical Activities (MET).
+ *   - 1 kg de grasa corporal ≈ 7700 kcal (aproximación de uso común).
+ *   - Horas de sueño por edad: National Sleep Foundation.
+ */
+window.App = window.App || {};
+
+App.Calculos = (function () {
+  "use strict";
+
+  /** Kilocalorías aproximadas que equivalen a 1 kg de grasa corporal. */
+  const KCAL_POR_KG = 7700;
+
+  /** Mínimos de seguridad: por debajo de esto se requiere supervisión médica. */
+  const KCAL_MINIMAS = { hombre: 1500, mujer: 1200 };
+
+  /** Mililitros de agua sugeridos por kg de peso corporal. */
+  const ML_AGUA_POR_KG = 35;
+
+  /** Tamaño de un vaso en mililitros. */
+  const ML_POR_VASO = 250;
+
+  /**
+   * Índice de masa corporal.
+   * @param {number} pesoKg  peso en kilogramos
+   * @param {number} alturaCm estatura en centímetros
+   * @returns {number} IMC con un decimal
+   */
+  function calcularIMC(pesoKg, alturaCm) {
+    const alturaM = alturaCm / 100;
+    return redondear(pesoKg / (alturaM * alturaM), 1);
+  }
+
+  /**
+   * Clasifica el IMC según la OMS.
+   * @param {number} imc
+   * @returns {{etiqueta: string, nivel: string}} nivel sirve para elegir color en la interfaz
+   */
+  function clasificarIMC(imc) {
+    if (imc < 18.5) return { etiqueta: "Bajo peso", nivel: "alerta" };
+    if (imc < 25)   return { etiqueta: "Peso saludable", nivel: "bien" };
+    if (imc < 30)   return { etiqueta: "Sobrepeso", nivel: "alerta" };
+    return { etiqueta: "Obesidad", nivel: "riesgo" };
+  }
+
+  /**
+   * Tasa metabólica basal (TMB): calorías que gasta el cuerpo en reposo total.
+   * Ecuación de Mifflin-St Jeor.
+   * @param {{peso:number, altura:number, edad:number, sexo:"hombre"|"mujer"}} perfil
+   * @returns {number} kcal por día
+   */
+  function calcularTMB({ peso, altura, edad, sexo }) {
+    const base = 10 * peso + 6.25 * altura - 5 * edad;
+    return Math.round(sexo === "hombre" ? base + 5 : base - 161);
+  }
+
+  /**
+   * Gasto energético total (GET): TMB multiplicada por el factor de actividad.
+   * @param {number} tmb
+   * @param {number} factorActividad entre 1.2 y 1.9
+   * @returns {number} kcal por día
+   */
+  function calcularGET(tmb, factorActividad) {
+    return Math.round(tmb * factorActividad);
+  }
+
+  /**
+   * Calorías diarias objetivo, con un piso de seguridad.
+   * @param {number} get gasto energético total
+   * @param {number} ajuste kcal a sumar o restar según el objetivo (ej. -500)
+   * @param {"hombre"|"mujer"} sexo
+   * @returns {{kcal:number, limitado:boolean}} limitado = true si se aplicó el mínimo
+   */
+  function calcularMetaCalorica(get, ajuste, sexo) {
+    const minimo = KCAL_MINIMAS[sexo] || KCAL_MINIMAS.mujer;
+    const propuesta = get + ajuste;
+    return propuesta < minimo
+      ? { kcal: minimo, limitado: true }
+      : { kcal: propuesta, limitado: false };
+  }
+
+  /**
+   * Reparte las calorías en macronutrientes.
+   * Proteína según el objetivo, grasa = 25 % de las calorías, el resto en carbohidratos.
+   * @param {number} kcal calorías diarias
+   * @param {number} pesoKg
+   * @param {number} proteinaPorKg gramos de proteína por kg
+   * @returns {{proteina:number, grasa:number, carbos:number}} gramos por día
+   */
+  function calcularMacros(kcal, pesoKg, proteinaPorKg) {
+    const proteina = Math.round(pesoKg * proteinaPorKg);
+    const grasa = Math.round((kcal * 0.25) / 9);              // 9 kcal por gramo de grasa
+    const kcalRestantes = kcal - proteina * 4 - grasa * 9;    // 4 kcal por gramo de proteína
+    const carbos = Math.max(0, Math.round(kcalRestantes / 4)); // 4 kcal por gramo de carbohidrato
+    return { proteina, grasa, carbos };
+  }
+
+  /**
+   * Calorías quemadas en una actividad.
+   * @param {number} met valor MET de la actividad
+   * @param {number} pesoKg
+   * @param {number} minutos duración
+   * @returns {number} kcal
+   */
+  function caloriasEjercicio(met, pesoKg, minutos) {
+    return Math.round(met * pesoKg * (minutos / 60));
+  }
+
+  /**
+   * Agua recomendada al día.
+   * @param {number} pesoKg
+   * @param {number} factorActividad si es alto (>= 1.725) se suma medio litro
+   * @returns {{litros:number, vasos:number}}
+   */
+  function calcularAgua(pesoKg, factorActividad) {
+    const extra = factorActividad >= 1.725 ? 500 : 0;
+    const ml = pesoKg * ML_AGUA_POR_KG + extra;
+    return { litros: redondear(ml / 1000, 1), vasos: Math.ceil(ml / ML_POR_VASO) };
+  }
+
+  /**
+   * Horas de sueño recomendadas según la edad.
+   * @param {number} edad
+   * @returns {{minimo:number, maximo:number}}
+   */
+  function suenoRecomendado(edad) {
+    if (edad < 14) return { minimo: 9, maximo: 11 };
+    if (edad < 18) return { minimo: 8, maximo: 10 };
+    if (edad < 65) return { minimo: 7, maximo: 9 };
+    return { minimo: 7, maximo: 8 };
+  }
+
+  /**
+   * Estima cuántos días toma llegar al peso meta con el ajuste calórico diario.
+   * @param {number} pesoActual
+   * @param {number} pesoMeta
+   * @param {number} ajusteDiario kcal de diferencia por día (negativo = déficit)
+   * @returns {{posible:boolean, dias:number, kgPorSemana:number, mensaje:string}}
+   */
+  function proyectarPeso(pesoActual, pesoMeta, ajusteDiario) {
+    const diferencia = pesoMeta - pesoActual;
+    if (Math.abs(diferencia) < 0.1) {
+      return { posible: true, dias: 0, kgPorSemana: 0, mensaje: "Ya estás en tu peso meta." };
+    }
+    // El ajuste debe ir en la misma dirección que la diferencia (bajar con déficit, subir con superávit)
+    if (ajusteDiario === 0 || Math.sign(ajusteDiario) !== Math.sign(diferencia)) {
+      return { posible: false, dias: 0, kgPorSemana: 0,
+               mensaje: "Tu objetivo actual no cambia el peso. Elige 'Bajar de peso' o 'Ganar músculo'." };
+    }
+    const dias = Math.ceil((Math.abs(diferencia) * KCAL_POR_KG) / Math.abs(ajusteDiario));
+    const kgPorSemana = redondear((Math.abs(ajusteDiario) * 7) / KCAL_POR_KG, 2);
+    return { posible: true, dias, kgPorSemana, mensaje: "" };
+  }
+
+  /**
+   * Suma los nutrientes de una lista de comidas registradas.
+   * Usa reduce: no modifica la lista original.
+   * @param {Array<{kcal:number, proteina:number, carbos:number, grasa:number}>} comidas
+   * @returns {{kcal:number, proteina:number, carbos:number, grasa:number}}
+   */
+  function sumarNutrientes(comidas) {
+    return comidas.reduce(
+      (total, c) => ({
+        kcal: total.kcal + c.kcal,
+        proteina: total.proteina + c.proteina,
+        carbos: total.carbos + c.carbos,
+        grasa: total.grasa + c.grasa,
+      }),
+      { kcal: 0, proteina: 0, carbos: 0, grasa: 0 }
+    );
+  }
+
+  /**
+   * Porcentaje acotado entre 0 y 100 (para barras y anillos).
+   * @param {number} valor
+   * @param {number} meta
+   * @returns {number}
+   */
+  function porcentaje(valor, meta) {
+    if (!meta) return 0;
+    return Math.min(100, Math.max(0, Math.round((valor / meta) * 100)));
+  }
+
+  /** Redondea a n decimales. */
+  function redondear(numero, decimales) {
+    const factor = 10 ** decimales;
+    return Math.round(numero * factor) / factor;
+  }
+
+  // API pública del módulo
+  return Object.freeze({
+    KCAL_POR_KG, ML_POR_VASO,
+    calcularIMC, clasificarIMC, calcularTMB, calcularGET, calcularMetaCalorica,
+    calcularMacros, caloriasEjercicio, calcularAgua, suenoRecomendado,
+    proyectarPeso, sumarNutrientes, porcentaje, redondear,
+  });
+})();
+
+</script>
+  <script>
+/* ===== js/logica/plan.js ===== */
+/**
+ * @file js/logica/plan.js
+ * @module Logica.Plan
+ *
+ * Arma el PLAN PERSONALIZADO del usuario a partir de su perfil.
+ * Combina las fórmulas de App.Calculos con las reglas de App.Perfiles.
+ *
+ * Entrada:  perfil del usuario (ver logica/almacen.js)
+ * Salida:   objeto plan con metas diarias, proyección y recomendaciones
+ */
+window.App = window.App || {};
+
+App.Plan = (function () {
+  "use strict";
+
+  const C = () => App.Calculos;   // acceso corto (se evalúa al usarse)
+
+  /**
+   * Busca un elemento por id en una lista. Lanza error si no existe,
+   * para detectar perfiles mal guardados lo antes posible.
+   */
+  function buscar(lista, id, tipo) {
+    const encontrado = lista.find((item) => item.id === id);
+    if (!encontrado) throw new Error(`${tipo} desconocido: ${id}`);
+    return encontrado;
+  }
+
+  /**
+   * Distancia diaria sugerida: la del objetivo, ajustada al nivel de actividad
+   * para no pedirle 8 km a alguien sedentario desde el primer día.
+   */
+  function kmSugeridos(objetivo, nivel) {
+    const ajuste = { sedentario: 0.5, ligero: 0.75, moderado: 1, alto: 1.15, atleta: 1.3 };
+    return C().redondear(objetivo.kmDiarios * (ajuste[nivel.id] || 1), 1);
+  }
+
+  /**
+   * Genera el plan completo.
+   * @param {object} perfil {nombre, edad, sexo, peso, altura, nivel, objetivo, pesoMeta}
+   * @returns {object} plan
+   */
+  function generar(perfil) {
+    const nivel = buscar(App.Perfiles.niveles, perfil.nivel, "Nivel");
+    const objetivo = buscar(App.Perfiles.objetivos, perfil.objetivo, "Objetivo");
+
+    const imc = C().calcularIMC(perfil.peso, perfil.altura);
+    const tmb = C().calcularTMB(perfil);
+    const get = C().calcularGET(tmb, nivel.factor);
+    const meta = C().calcularMetaCalorica(get, objetivo.ajusteKcal, perfil.sexo);
+    const ajusteReal = meta.kcal - get;
+
+    const porId = (id) => App.Alimentos.find((a) => a.id === id);
+
+    return {
+      objetivo,
+      nivel,
+      imc,
+      clasificacion: C().clasificarIMC(imc),
+      tmb,
+      get,
+      kcal: meta.kcal,
+      kcalLimitadas: meta.limitado,
+      macros: C().calcularMacros(meta.kcal, perfil.peso, objetivo.proteinaPorKg),
+      agua: C().calcularAgua(perfil.peso, nivel.factor),
+      sueno: C().suenoRecomendado(perfil.edad),
+      km: kmSugeridos(objetivo, nivel),
+      minutosSemana: perfil.objetivo === "rendimiento" ? 300 : 150,
+      proyeccion: C().proyectarPeso(perfil.peso, perfil.pesoMeta, ajusteReal),
+      comer: objetivo.comer.map(porId).filter(Boolean),
+      evitar: objetivo.evitar.map(porId).filter(Boolean),
+      consejos: objetivo.consejos,
+    };
+  }
+
+  /**
+   * Consejo del día: rota según la fecha para que cambie cada día
+   * pero sea el mismo durante todo el día.
+   * @param {object} plan
+   * @param {Date} fecha
+   */
+  function consejoDelDia(plan, fecha = new Date()) {
+    const diaDelAnio = Math.floor((fecha - new Date(fecha.getFullYear(), 0, 0)) / 86400000);
+    return plan.consejos[diaDelAnio % plan.consejos.length];
+  }
+
+  return Object.freeze({ generar, consejoDelDia });
+})();
+
+</script>
+  <script>
+/* ===== js/logica/almacen.js ===== */
+/**
+ * @file js/logica/almacen.js
+ * @module Logica.Almacen
+ *
+ * Guarda y lee datos en el navegador con localStorage. Los datos quedan
+ * en el teléfono del usuario: no se envían a ningún servidor.
+ *
+ * Claves usadas:
+ *   "pulso.perfil"    -> perfil del usuario
+ *   "pulso.registros" -> { "AAAA-MM-DD": registroDelDia, ... }
+ *
+ * Si localStorage no está disponible (navegación privada, archivo abierto
+ * en ciertos visores), se usa memoria temporal y la app sigue funcionando.
+ */
+window.App = window.App || {};
+
+App.Almacen = (function () {
+  "use strict";
+
+  const CLAVE_PERFIL = "pulso.perfil";
+  const CLAVE_REGISTROS = "pulso.registros";
+  const memoria = {};               // respaldo si localStorage falla
+
+  function leer(clave, porDefecto) {
+    try {
+      const texto = window.localStorage.getItem(clave);
+      return texto ? JSON.parse(texto) : porDefecto;
+    } catch (error) {
+      return clave in memoria ? memoria[clave] : porDefecto;
+    }
+  }
+
+  function escribir(clave, valor) {
+    memoria[clave] = valor;
+    try {
+      window.localStorage.setItem(clave, JSON.stringify(valor));
+    } catch (error) {
+      /* Sin localStorage: se conserva en memoria mientras la app esté abierta */
+    }
+  }
+
+  return Object.freeze({
+    /** @returns {object|null} perfil guardado o null si es la primera vez */
+    obtenerPerfil: () => leer(CLAVE_PERFIL, null),
+    guardarPerfil: (perfil) => escribir(CLAVE_PERFIL, perfil),
+
+    /** @returns {object} todos los registros por fecha */
+    obtenerRegistros: () => leer(CLAVE_REGISTROS, {}),
+    guardarRegistros: (registros) => escribir(CLAVE_REGISTROS, registros),
+
+    /** Elimina todo (botón "Borrar mis datos" del perfil). */
+    borrarTodo() {
+      [CLAVE_PERFIL, CLAVE_REGISTROS].forEach((clave) => {
+        delete memoria[clave];
+        try { window.localStorage.removeItem(clave); } catch (error) { /* nada que borrar */ }
+      });
+    },
+  });
+})();
+
+</script>
+  <script>
+/* ===== js/logica/registro.js ===== */
+/**
+ * @file js/logica/registro.js
+ * @module Logica.Registro
+ *
+ * Operaciones sobre el REGISTRO DIARIO: comidas, ejercicios, agua y sueño.
+ * Cada operación lee los registros, aplica el cambio y los guarda.
+ *
+ * Estructura de un registro del día:
+ *   {
+ *     comidas:    [{ id, alimentoId, nombre, momento, porciones, kcal, proteina, carbos, grasa }],
+ *     ejercicios: [{ id, ejercicioId, nombre, minutos, km, kcal }],
+ *     vasosAgua:  number,
+ *     horasSueno: number | null
+ *   }
+ */
+window.App = window.App || {};
+
+App.Registro = (function () {
+  "use strict";
+
+  /** Fecha local en formato AAAA-MM-DD (evita desfases por zona horaria). */
+  function claveFecha(fecha = new Date()) {
+    const mes = String(fecha.getMonth() + 1).padStart(2, "0");
+    const dia = String(fecha.getDate()).padStart(2, "0");
+    return `${fecha.getFullYear()}-${mes}-${dia}`;
+  }
+
+  function registroVacio() {
+    return { comidas: [], ejercicios: [], vasosAgua: 0, horasSueno: null };
+  }
+
+  /** Identificador único corto para cada elemento registrado. */
+  function nuevoId() {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  }
+
+  /** Lee el registro de una fecha (o uno vacío si no existe). */
+  function delDia(fecha = new Date()) {
+    const registros = App.Almacen.obtenerRegistros();
+    return registros[claveFecha(fecha)] || registroVacio();
+  }
+
+  /**
+   * Aplica una modificación al registro de HOY y lo guarda.
+   * @param {(registro:object) => void} cambio función que modifica el registro
+   * @returns {object} el registro actualizado
+   */
+  function modificarHoy(cambio) {
+    const registros = App.Almacen.obtenerRegistros();
+    const clave = claveFecha();
+    const registro = registros[clave] || registroVacio();
+    cambio(registro);
+    registros[clave] = registro;
+    App.Almacen.guardarRegistros(registros);
+    return registro;
+  }
+
+  /**
+   * Agrega una comida multiplicando los valores del alimento por las porciones.
+   * @param {object} alimento elemento de App.Alimentos
+   * @param {number} porciones puede ser decimal (0.5, 1.5...)
+   * @param {string} momento desayuno | almuerzo | cena | snack
+   */
+  function agregarComida(alimento, porciones, momento) {
+    const por = (valor) => Math.round(valor * porciones);
+    return modificarHoy((r) => r.comidas.push({
+      id: nuevoId(), alimentoId: alimento.id, nombre: alimento.nombre, momento, porciones,
+      kcal: por(alimento.kcal), proteina: por(alimento.proteina),
+      carbos: por(alimento.carbos), grasa: por(alimento.grasa),
+    }));
+  }
+
+  /**
+   * Agrega un ejercicio y calcula las calorías con el peso del usuario.
+   * @param {object} ejercicio elemento de App.Ejercicios
+   * @param {number} minutos
+   * @param {number} km 0 si no aplica
+   * @param {number} pesoKg
+   */
+  function agregarEjercicio(ejercicio, minutos, km, pesoKg) {
+    return modificarHoy((r) => r.ejercicios.push({
+      id: nuevoId(), ejercicioId: ejercicio.id, nombre: ejercicio.nombre, minutos,
+      km: ejercicio.conDistancia ? km : 0,
+      kcal: App.Calculos.caloriasEjercicio(ejercicio.met, pesoKg, minutos),
+    }));
+  }
+
+  /** Elimina una comida o un ejercicio por su id. */
+  function eliminar(tipo, id) {
+    return modificarHoy((r) => { r[tipo] = r[tipo].filter((item) => item.id !== id); });
+  }
+
+  /** Suma (o resta) vasos de agua; nunca baja de 0. */
+  function cambiarAgua(delta) {
+    return modificarHoy((r) => { r.vasosAgua = Math.max(0, r.vasosAgua + delta); });
+  }
+
+  function guardarSueno(horas) {
+    return modificarHoy((r) => { r.horasSueno = horas; });
+  }
+
+  /**
+   * Resumen de un día: totales listos para mostrar.
+   * @param {object} registro
+   */
+  function resumir(registro) {
+    const nutrientes = App.Calculos.sumarNutrientes(registro.comidas);
+    const quemadas = registro.ejercicios.reduce((total, e) => total + e.kcal, 0);
+    const km = registro.ejercicios.reduce((total, e) => total + (e.km || 0), 0);
+    const minutos = registro.ejercicios.reduce((total, e) => total + e.minutos, 0);
+    return { ...nutrientes, quemadas, km: App.Calculos.redondear(km, 1), minutos,
+             vasosAgua: registro.vasosAgua, horasSueno: registro.horasSueno };
+  }
+
+  /**
+   * Resúmenes de los últimos n días, del más antiguo al más reciente.
+   * @param {number} n
+   * @returns {Array<{fecha:Date, clave:string, resumen:object}>}
+   */
+  function ultimosDias(n = 7) {
+    const registros = App.Almacen.obtenerRegistros();
+    return Array.from({ length: n }, (_, i) => {
+      const fecha = new Date();
+      fecha.setDate(fecha.getDate() - (n - 1 - i));
+      const clave = claveFecha(fecha);
+      return { fecha, clave, resumen: resumir(registros[clave] || registroVacio()) };
+    });
+  }
+
+  /**
+   * Racha: días seguidos (terminando hoy o ayer) con al menos una comida registrada.
+   */
+  function racha() {
+    const registros = App.Almacen.obtenerRegistros();
+    const tieneDatos = (fecha) => (registros[claveFecha(fecha)]?.comidas.length || 0) > 0;
+    const fecha = new Date();
+    if (!tieneDatos(fecha)) fecha.setDate(fecha.getDate() - 1);   // hoy aún puede estar vacío
+    let dias = 0;
+    while (tieneDatos(fecha) && dias < 365) {
+      dias += 1;
+      fecha.setDate(fecha.getDate() - 1);
+    }
+    return dias;
+  }
+
+  /**
+   * Llena los 6 días anteriores con datos de ejemplo para ver las gráficas.
+   * No toca el día de hoy.
+   * @param {number} pesoKg
+   */
+  function cargarEjemplo(pesoKg) {
+    const registros = App.Almacen.obtenerRegistros();
+    const menu = [["avena", 1, "desayuno"], ["huevo", 2, "desayuno"], ["arroz", 1, "almuerzo"],
+                  ["pollo", 1, "almuerzo"], ["ensalada", 1, "almuerzo"], ["banano", 1, "snack"],
+                  ["arepa", 1, "cena"], ["queso", 1, "cena"]];
+    for (let i = 1; i <= 6; i += 1) {
+      const fecha = new Date();
+      fecha.setDate(fecha.getDate() - i);
+      const variacion = 0.8 + ((i * 37) % 5) / 10;            // 0.8 a 1.2, sin azar
+      const comidas = menu.map(([id, porciones, momento]) => {
+        const a = App.Alimentos.find((x) => x.id === id);
+        const p = porciones * variacion;
+        return { id: nuevoId(), alimentoId: id, nombre: a.nombre, momento, porciones: p,
+                 kcal: Math.round(a.kcal * p), proteina: Math.round(a.proteina * p),
+                 carbos: Math.round(a.carbos * p), grasa: Math.round(a.grasa * p) };
+      });
+      const caminar = App.Ejercicios[0];
+      const minutos = 20 + (i % 3) * 15;
+      registros[claveFecha(fecha)] = {
+        comidas,
+        ejercicios: [{ id: nuevoId(), ejercicioId: "caminar", nombre: caminar.nombre, minutos,
+                       km: App.Calculos.redondear(minutos / 12, 1),
+                       kcal: App.Calculos.caloriasEjercicio(caminar.met, pesoKg, minutos) }],
+        vasosAgua: 4 + (i % 4),
+        horasSueno: 6 + (i % 3),
+      };
+    }
+    App.Almacen.guardarRegistros(registros);
+  }
+
+  return Object.freeze({
+    claveFecha, delDia, agregarComida, agregarEjercicio, eliminar, cambiarAgua,
+    guardarSueno, resumir, ultimosDias, racha, cargarEjemplo,
+  });
+})();
+
+</script>
+  <!-- 3. Interfaz -->
+  <script>
+/* ===== js/ui/iconos.js ===== */
+/**
+ * @file js/ui/iconos.js
+ * @module UI.Iconos
+ *
+ * Íconos vectoriales (SVG) dibujados con trazos. Al ser SVG se ven nítidos
+ * en cualquier pantalla y toman el color del texto (stroke: currentColor).
+ * Varios trazos están basados en el set de código abierto Feather Icons (MIT).
+ */
+window.App = window.App || {};
+
+App.Iconos = (function () {
+  "use strict";
+
+  /** nombre -> contenido interno del <svg> (viewBox 0 0 24 24) */
+  const TRAZOS = {
+    inicio:    '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
+    comida:    '<path d="M7 2v20M4 2v6a3 3 0 0 0 6 0V2"/><path d="M18 22V2c-2.5 1.5-4 4.5-4 8h4"/>',
+    actividad: '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>',
+    plan:      '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+    progreso:  '<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>',
+    usuario:   '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+    agua:      '<path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>',
+    luna:      '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
+    sol:       '<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/>',
+    fuego:     '<path d="M12 2c1 4 5 5.5 5 11a5 5 0 0 1-10 0c0-2.5 1.2-3.8 2-5.2.8 1.4 1.4 2.2 2 2.2 0-3 0-5 1-8z"/>',
+    corazon:   '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/>',
+    rayo:      '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+    pesa:      '<path d="M6 6v12M3 9v6M18 6v12M21 9v6M6 12h12"/>',
+    caminar:   '<circle cx="13" cy="4" r="2"/><path d="M10 21l2.5-7 3 3V21M12.5 14L12 9l3 2.5 3 .5M12 9l-3 2-1.5 3.5"/>',
+    correr:    '<circle cx="15" cy="4" r="2"/><path d="M6 21l4-5 3 2 1-5 3 3h3M14 13l-2-5-4 1-2 3"/>',
+    bici:      '<circle cx="5.5" cy="17" r="3.5"/><circle cx="18.5" cy="17" r="3.5"/><path d="M5.5 17l3.5-7h6l3.5 7M9 10l3 7M13 6h3"/>',
+    balon:     '<circle cx="12" cy="12" r="10"/><polygon points="12 7.5 16 10.3 14.5 15 9.5 15 8 10.3"/>',
+    ola:       '<path d="M2 7c2-2 4-2 6 0s4 2 6 0 4-2 6 0M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>',
+    musica:    '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+    hoja:      '<path d="M11 20A7 7 0 0 1 4 13C4 7 10 3 20 3c0 10-4 16-9 17z"/><path d="M4 21c4-6 7-9 11-11"/>',
+    mas:       '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+    menos:     '<line x1="5" y1="12" x2="19" y2="12"/>',
+    cerrar:    '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+    check:     '<polyline points="20 6 9 17 4 12"/>',
+    basura:    '<polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+    buscar:    '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
+    trofeo:    '<circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>',
+    info:      '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>',
+    bascula:   '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 9a4 4 0 0 1 8 0M12 9l1.5-2"/>',
+    calendario:'<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+    no:        '<circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>',
+  };
+
+  /**
+   * Retorna el SVG de un ícono como texto HTML.
+   * @param {string} nombre clave de TRAZOS
+   * @param {string} [clase] clases extra (ej. "grande")
+   */
+  function svg(nombre, clase = "") {
+    const trazo = TRAZOS[nombre] || TRAZOS.info;
+    return `<svg class="icono ${clase}" viewBox="0 0 24 24" aria-hidden="true">${trazo}</svg>`;
+  }
+
+  return Object.freeze({ svg });
+})();
+
+</script>
+  <script>
+/* ===== js/ui/componentes.js ===== */
+/**
+ * @file js/ui/componentes.js
+ * @module UI.Componentes
+ *
+ * Funciones que generan piezas de interfaz reutilizables y efectos:
+ *   anillo()      -> indicador circular de progreso (SVG)
+ *   barra()       -> barra horizontal de progreso
+ *   abrirHoja()   -> panel que sube desde abajo con un formulario
+ *   avisar()      -> mensaje flotante temporal
+ *   celebrar()    -> lluvia de confeti al cumplir una meta
+ *   escapar()     -> protege el texto que escribe el usuario (seguridad XSS)
+ */
+window.App = window.App || {};
+
+App.Componentes = (function () {
+  "use strict";
+
+  const I = (n, c) => App.Iconos.svg(n, c);
+
+  /**
+   * Convierte caracteres especiales para que un texto del usuario
+   * (ej. su nombre) nunca se interprete como HTML.
+   */
+  function escapar(texto) {
+    return String(texto).replace(/[&<>"']/g, (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  /** Formatea números con separador de miles colombiano: 2500 -> "2.500" */
+  function numero(valor) {
+    return Number(valor).toLocaleString("es-CO", { maximumFractionDigits: 1 });
+  }
+
+  /**
+   * Anillo de progreso.
+   * Usa un círculo SVG: stroke-dasharray es el perímetro y stroke-dashoffset
+   * la parte que queda sin pintar.
+   * @param {{valor:string, unidad:string, nombre:string, icono:string, color:string, pct:number}} op
+   */
+  function anillo({ valor, unidad, nombre, icono, color, pct }) {
+    const radio = 44;
+    const perimetro = 2 * Math.PI * radio;
+    const offset = perimetro * (1 - pct / 100);
+    return `
+      <div class="anillo">
+        <svg viewBox="0 0 104 104">
+          <circle class="pista" cx="52" cy="52" r="${radio}" fill="none" stroke-width="10"/>
+          <circle class="progreso" cx="52" cy="52" r="${radio}" fill="none" stroke-width="10"
+                  stroke="var(${color})" stroke-linecap="round"
+                  stroke-dasharray="${perimetro}" stroke-dashoffset="${perimetro}"
+                  data-offset="${offset}"/>
+        </svg>
+        <div class="centro-anillo"><span class="valor">${valor}</span><span class="unidad">${unidad}</span></div>
+        <div class="nombre" style="color: var(${color})">${I(icono)} ${nombre}</div>
+      </div>`;
+  }
+
+  /**
+   * Dispara la animación de los anillos recién pintados:
+   * empiezan vacíos y en el siguiente cuadro se llenan hasta su valor.
+   */
+  function animarAnillos(contenedor) {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      contenedor.querySelectorAll(".progreso[data-offset]").forEach((c) => {
+        c.style.strokeDashoffset = c.dataset.offset;
+      });
+    }));
+  }
+
+  /**
+   * Barra horizontal con etiqueta.
+   * @param {{etiqueta:string, detalle:string, pct:number, color:string}} op
+   */
+  function barra({ etiqueta, detalle, pct, color }) {
+    return `
+      <div class="fila-barra">
+        <div class="etiquetas"><strong>${etiqueta}</strong><span class="texto-suave">${detalle}</span></div>
+        <div class="barra"><span style="width:${pct}%; background: var(${color})"></span></div>
+      </div>`;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Hoja deslizante
+  // ---------------------------------------------------------------------------
+  /**
+   * Abre la hoja inferior con un contenido.
+   * @param {string} html contenido
+   * @param {(hoja:HTMLElement) => void} [alMontar] para conectar los eventos del formulario
+   */
+  function abrirHoja(html, alMontar) {
+    const hoja = document.getElementById("hoja");
+    // Contenedor NUEVO en cada apertura: los eventos de la hoja anterior
+    // se van con su contenedor y no se acumulan.
+    const contenido = document.createElement("div");
+    contenido.innerHTML = `<div class="agarre"></div>${html}`;
+    hoja.replaceChildren(contenido);
+    hoja.scrollTop = 0;
+    document.getElementById("velo").classList.add("visible");
+    hoja.classList.add("visible");
+    if (alMontar) alMontar(contenido);
+  }
+
+  function cerrarHoja() {
+    document.getElementById("velo").classList.remove("visible");
+    document.getElementById("hoja").classList.remove("visible");
+  }
+
+  // ---------------------------------------------------------------------------
+  // Avisos y celebración
+  // ---------------------------------------------------------------------------
+  let temporizadorAviso = null;
+
+  /** Muestra un mensaje arriba durante 2,4 segundos. */
+  function avisar(mensaje, icono = "check") {
+    const aviso = document.getElementById("aviso");
+    aviso.innerHTML = `${I(icono)} <span>${mensaje}</span>`;
+    aviso.classList.add("visible");
+    clearTimeout(temporizadorAviso);
+    temporizadorAviso = setTimeout(() => aviso.classList.remove("visible"), 2400);
+  }
+
+  /** Confeti de colores; cada papel se elimina al terminar su animación. */
+  function celebrar() {
+    const colores = ["--coral", "--violeta", "--amarillo", "--cian", "--verde"];
+    for (let i = 0; i < 60; i += 1) {
+      const papel = document.createElement("span");
+      papel.className = "confeti";
+      papel.style.left = `${Math.random() * 100}vw`;
+      papel.style.background = `var(${colores[i % colores.length]})`;
+      papel.style.animationDelay = `${Math.random() * 0.4}s`;
+      papel.addEventListener("animationend", () => papel.remove());
+      document.body.appendChild(papel);
+    }
+    if (navigator.vibrate) navigator.vibrate([40, 30, 40]);   // vibración corta en celulares
+  }
+
+  return Object.freeze({ escapar, numero, anillo, animarAnillos, barra,
+                         abrirHoja, cerrarHoja, avisar, celebrar });
+})();
+
+</script>
+  <script>
+/* ===== js/ui/vistas/bienvenida.js ===== */
+/**
+ * @file js/ui/vistas/bienvenida.js
+ * @module UI.Vistas.Bienvenida
+ *
+ * Asistente de 3 pasos para crear (o editar) el perfil:
+ *   1. Datos personales   2. Nivel de actividad   3. Objetivo y peso meta
+ *
+ * El formulario trabaja sobre un "borrador". Solo al terminar el paso 3
+ * se valida todo y se guarda el perfil.
+ */
+window.App = window.App || {};
+App.Vistas = App.Vistas || {};
+
+App.Vistas.Bienvenida = (function () {
+  "use strict";
+
+  const I = (n, c) => App.Iconos.svg(n, c);
+  const esc = (t) => App.Componentes.escapar(t);
+
+  /** Límites de validación de cada campo numérico. */
+  const LIMITES = {
+    edad: [10, 100, "La edad debe estar entre 10 y 100 años."],
+    altura: [120, 230, "La estatura debe estar entre 120 y 230 cm."],
+    peso: [30, 250, "El peso debe estar entre 30 y 250 kg."],
+    pesoMeta: [30, 250, "El peso meta debe estar entre 30 y 250 kg."],
+  };
+
+  let paso = 1;
+  let borrador = {};
+
+  /**
+   * Muestra el asistente.
+   * @param {HTMLElement} raiz contenedor principal
+   * @param {object|null} perfilActual si existe, se edita; si no, se crea uno nuevo
+   * @param {(perfil:object) => void} alTerminar recibe el perfil validado
+   */
+  function mostrar(raiz, perfilActual, alTerminar) {
+    paso = 1;
+    borrador = perfilActual ? { ...perfilActual }
+      : { nombre: "", edad: "", sexo: "mujer", altura: "", peso: "", nivel: "ligero", objetivo: "perder", pesoMeta: "" };
+    pintar(raiz, alTerminar);
+  }
+
+  function pintar(raiz, alTerminar) {
+    const barras = [1, 2, 3].map((n) => `<span class="${n <= paso ? "hecho" : ""}"></span>`).join("");
+    raiz.innerHTML = `
+      <section class="bienvenida">
+        <div class="logo"><div class="marca">${I("corazon", "grande")}</div>
+          <div><h1>Pulso Vital</h1><span class="texto-suave">Tu salud, paso a paso</span></div></div>
+        <div class="pasos">${barras}</div>
+        <div class="paso contenido">${[pasoDatos, pasoActividad, pasoObjetivo][paso - 1]()}</div>
+        <div class="botones-paso">
+          ${paso > 1 ? `<button class="boton secundario" data-accion="atras">Atrás</button>` : ""}
+          <button class="boton" data-accion="siguiente">${paso < 3 ? "Siguiente" : `${I("check")} Crear mi plan`}</button>
+        </div>
+        <p class="aviso-medico">Tus datos se guardan solo en este dispositivo.</p>
+      </section>`;
+    conectar(raiz, alTerminar);
+  }
+
+  // ---------- Contenido de cada paso ----------
+  function pasoDatos() {
+    const sexo = (id, texto) =>
+      `<button class="opcion ${borrador.sexo === id ? "activa" : ""}" data-sexo="${id}"><strong>${texto}</strong></button>`;
+    return `
+      <h2>¡Hola! Cuéntanos de ti</h2>
+      <p>Con estos datos calculamos tu plan personalizado.</p>
+      <div class="campo"><label for="nombre">Nombre</label>
+        <input id="nombre" data-campo="nombre" maxlength="30" placeholder="Tu nombre" value="${esc(borrador.nombre)}"></div>
+      <div class="campo"><label>Sexo biológico</label>
+        <div class="selector-sexo">${sexo("mujer", "Mujer")}${sexo("hombre", "Hombre")}</div></div>
+      <div class="dos-columnas">
+        <div class="campo"><label for="edad">Edad (años)</label>
+          <input id="edad" data-campo="edad" type="number" inputmode="numeric" placeholder="25" value="${borrador.edad}"></div>
+        <div class="campo"><label for="altura">Estatura (cm)</label>
+          <input id="altura" data-campo="altura" type="number" inputmode="numeric" placeholder="170" value="${borrador.altura}"></div>
+      </div>
+      <div class="campo"><label for="peso">Peso actual (kg)</label>
+        <input id="peso" data-campo="peso" type="number" inputmode="decimal" step="0.1" placeholder="70" value="${borrador.peso}"></div>`;
+  }
+
+  function pasoActividad() {
+    const opciones = App.Perfiles.niveles.map((n) => `
+      <button class="opcion ${borrador.nivel === n.id ? "activa" : ""}" data-nivel="${n.id}" style="grid-column: span 2">
+        <strong>${n.nombre}</strong><small>${n.detalle}</small></button>`).join("");
+    return `<h2>¿Qué tan activo eres?</h2><p>Piensa en una semana normal.</p>
+            <div class="opciones">${opciones}</div>`;
+  }
+
+  function pasoObjetivo() {
+    const opciones = App.Perfiles.objetivos.map((o) => `
+      <button class="opcion ${borrador.objetivo === o.id ? "activa" : ""}" data-objetivo="${o.id}">
+        <div class="burbuja" style="background: var(${o.color})">${I(o.icono)}</div>
+        <strong>${o.nombre}</strong></button>`).join("");
+    return `
+      <h2>¿Cuál es tu objetivo?</h2><p>Tu plan de comida, ejercicio y sueño cambia según lo que elijas.</p>
+      <div class="opciones">${opciones}</div>
+      <div class="campo" style="margin-top:16px"><label for="pesoMeta">Peso meta (kg)</label>
+        <input id="pesoMeta" data-campo="pesoMeta" type="number" inputmode="decimal" step="0.1"
+               placeholder="Si no tienes uno, escribe tu peso actual" value="${borrador.pesoMeta}"></div>`;
+  }
+
+  // ---------- Eventos ----------
+  function conectar(raiz, alTerminar) {
+    // Los campos de texto actualizan el borrador mientras se escribe
+    raiz.querySelectorAll("[data-campo]").forEach((input) =>
+      input.addEventListener("input", () => { borrador[input.dataset.campo] = input.value; }));
+
+    // Delegación: un solo escuchador para todos los botones del asistente
+    raiz.querySelector(".bienvenida").addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      if (b.dataset.sexo) borrador.sexo = b.dataset.sexo;
+      else if (b.dataset.nivel) borrador.nivel = b.dataset.nivel;
+      else if (b.dataset.objetivo) borrador.objetivo = b.dataset.objetivo;
+      else if (b.dataset.accion === "atras") paso -= 1;
+      else if (b.dataset.accion === "siguiente") {
+        const error = validar();
+        if (error) { App.Componentes.avisar(error, "info"); return; }
+        if (paso === 3) { alTerminar(normalizar()); return; }
+        paso += 1;
+      }
+      pintar(raiz, alTerminar);
+    });
+  }
+
+  /** Revisa solo los campos del paso actual. Retorna el primer error o "". */
+  function validar() {
+    if (paso === 1) {
+      if (!borrador.nombre.trim()) return "Escribe tu nombre.";
+      for (const campo of ["edad", "altura", "peso"]) {
+        const [min, max, mensaje] = LIMITES[campo];
+        const valor = Number(borrador[campo]);
+        if (!(valor >= min && valor <= max)) return mensaje;
+      }
+    }
+    if (paso === 3) {
+      if (borrador.pesoMeta === "") borrador.pesoMeta = borrador.peso;   // sin meta: mantener
+      const [min, max, mensaje] = LIMITES.pesoMeta;
+      const valor = Number(borrador.pesoMeta);
+      if (!(valor >= min && valor <= max)) return mensaje;
+    }
+    return "";
+  }
+
+  /** Convierte los textos del formulario en números. */
+  function normalizar() {
+    return { ...borrador, nombre: borrador.nombre.trim(), edad: Number(borrador.edad),
+             altura: Number(borrador.altura), peso: Number(borrador.peso), pesoMeta: Number(borrador.pesoMeta) };
+  }
+
+  return Object.freeze({ mostrar });
+})();
+
+</script>
+  <script>
+/* ===== js/ui/vistas/inicio.js ===== */
+/**
+ * @file js/ui/vistas/inicio.js
+ * @module UI.Vistas.Inicio
+ *
+ * Pantalla principal: calorías restantes, 4 anillos de progreso
+ * (comida, agua, actividad, sueño), acciones rápidas y consejo del día.
+ */
+window.App = window.App || {};
+App.Vistas = App.Vistas || {};
+
+App.Vistas.Inicio = (function () {
+  "use strict";
+
+  const I = (n, c) => App.Iconos.svg(n, c);
+  const K = () => App.Componentes;
+
+  /** Saludo según la hora del día. */
+  function saludo() {
+    const hora = new Date().getHours();
+    if (hora < 12) return "Buenos días";
+    if (hora < 19) return "Buenas tardes";
+    return "Buenas noches";
+  }
+
+  /**
+   * @param {HTMLElement} raiz
+   * @param {{perfil:object, plan:object, refrescar:Function, navegar:Function}} ctx
+   */
+  function mostrar(raiz, ctx) {
+    const { perfil, plan } = ctx;
+    const r = App.Registro.resumir(App.Registro.delDia());
+    const restantes = plan.kcal - r.kcal + r.quemadas;
+    const C = App.Calculos;
+
+    raiz.innerHTML = `
+      <header class="encabezado">
+        <div><p>${saludo()},</p><h1>${K().escapar(perfil.nombre)}</h1></div>
+        <button class="avatar" data-accion="perfil" aria-label="Mi perfil">${K().escapar(perfil.nombre[0].toUpperCase())}</button>
+      </header>
+      <main class="contenido">
+        <section class="tarjeta tarjeta-destacada">
+          <div class="resumen-kcal">
+            <div><span class="texto-suave">${restantes >= 0 ? "Te quedan" : "Te pasaste por"}</span>
+              <div class="grande">${K().numero(Math.abs(restantes))}</div><span class="texto-suave">kilocalorías hoy</span></div>
+            ${I("fuego", "grande")}
+          </div>
+          <div class="ecuacion">
+            <div><strong>${K().numero(plan.kcal)}</strong>Meta</div><div><strong>−</strong></div>
+            <div><strong>${K().numero(r.kcal)}</strong>Comida</div><div><strong>+</strong></div>
+            <div><strong>${K().numero(r.quemadas)}</strong>Ejercicio</div>
+          </div>
+        </section>
+
+        <section class="anillos">
+          ${K().anillo({ valor: K().numero(r.kcal), unidad: `de ${K().numero(plan.kcal)} kcal`, nombre: "Comida",
+                         icono: "comida", color: "--coral", pct: C.porcentaje(r.kcal, plan.kcal) })}
+          ${K().anillo({ valor: r.vasosAgua, unidad: `de ${plan.agua.vasos} vasos`, nombre: "Agua",
+                         icono: "agua", color: "--cian", pct: C.porcentaje(r.vasosAgua, plan.agua.vasos) })}
+          ${K().anillo({ valor: r.km, unidad: `de ${plan.km} km`, nombre: "Actividad",
+                         icono: "actividad", color: "--amarillo", pct: C.porcentaje(r.km, plan.km) })}
+          ${K().anillo({ valor: r.horasSueno ?? "--", unidad: `de ${plan.sueno.minimo} h`, nombre: "Sueño",
+                         icono: "luna", color: "--violeta", pct: C.porcentaje(r.horasSueno || 0, plan.sueno.minimo) })}
+        </section>
+
+        <h3 class="titulo-seccion">Registro rápido</h3>
+        <section class="acciones">
+          ${accion("comida", "Comida", "--coral", "comida")}
+          ${accion("agua", "Agua", "--cian", "agua")}
+          ${accion("actividad", "Ejercicio", "--amarillo", "ejercicio")}
+          ${accion("luna", "Sueño", "--violeta", "sueno")}
+        </section>
+
+        <h3 class="titulo-seccion">Consejo del día</h3>
+        <section class="tarjeta consejo">
+          <div class="burbuja" style="background: var(${plan.objetivo.color})">${I(plan.objetivo.icono)}</div>
+          <p>${App.Plan.consejoDelDia(plan)}</p>
+        </section>
+        <p class="aviso-medico">Pulso Vital da estimaciones educativas. No reemplaza la consulta con un profesional de la salud.</p>
+      </main>`;
+
+    K().animarAnillos(raiz);
+    raiz.querySelector(".contenido").addEventListener("click", (e) => alHacerClic(e, ctx));
+    raiz.querySelector("[data-accion=perfil]").addEventListener("click", () => App.Vistas.Perfil.abrir(ctx));
+  }
+
+  function accion(icono, texto, color, id) {
+    return `<button class="accion" data-rapida="${id}">
+              <span class="burbuja" style="background: var(${color})">${I(icono)}</span>${texto}</button>`;
+  }
+
+  function alHacerClic(e, ctx) {
+    const boton = e.target.closest("[data-rapida]");
+    if (!boton) return;
+    const opciones = {
+      comida: () => { ctx.navegar("comida"); App.Vistas.Comida.abrirAgregar(ctx); },
+      ejercicio: () => { ctx.navegar("actividad"); App.Vistas.Actividad.abrirAgregar(ctx); },
+      agua: () => abrirAgua(ctx),
+      sueno: () => abrirSueno(ctx),
+    };
+    opciones[boton.dataset.rapida]();
+  }
+
+  // ---------- Hoja: agua ----------
+  function abrirAgua(ctx) {
+    const meta = ctx.plan.agua.vasos;
+    const pintar = (hoja) => {
+      const vasos = App.Registro.delDia().vasosAgua;
+      hoja.querySelector(".vasos").innerHTML = Array.from({ length: Math.max(meta, vasos) },
+        (_, i) => `<span class="vaso ${i < vasos ? "lleno" : ""}"></span>`).join("");
+      hoja.querySelector(".numero").textContent = vasos;
+    };
+    K().abrirHoja(`
+      <h2>${I("agua")} Agua de hoy</h2>
+      <p class="texto-suave centro">Meta: ${meta} vasos de 250 ml (${ctx.plan.agua.litros} litros)</p>
+      <div class="contador">
+        <button class="boton-icono" data-agua="-1" aria-label="Quitar vaso">${I("menos")}</button>
+        <span class="numero">0</span>
+        <button class="boton-icono" data-agua="1" aria-label="Agregar vaso">${I("mas")}</button>
+      </div>
+      <div class="vasos"></div>
+      <button class="boton ancho" data-cerrar>Listo</button>`, (hoja) => {
+      pintar(hoja);
+      hoja.addEventListener("click", (e) => {
+        const b = e.target.closest("button");
+        if (!b) return;
+        if (b.dataset.agua) {
+          const antes = App.Registro.delDia().vasosAgua;
+          const r = App.Registro.cambiarAgua(Number(b.dataset.agua));
+          pintar(hoja);
+          if (antes < meta && r.vasosAgua >= meta) { K().celebrar(); K().avisar("¡Meta de agua cumplida!", "trofeo"); }
+        }
+        if (b.hasAttribute("data-cerrar")) { K().cerrarHoja(); ctx.refrescar(); }
+      });
+    });
+  }
+
+  // ---------- Hoja: sueño ----------
+  function abrirSueno(ctx) {
+    const { minimo, maximo } = ctx.plan.sueno;
+    const actual = App.Registro.delDia().horasSueno ?? minimo;
+    const mensaje = (h) => h < minimo ? "Dormiste menos de lo recomendado. Intenta acostarte más temprano."
+      : h > maximo ? "Dormiste más de lo habitual. Si pasa seguido, consúltalo."
+      : "¡Dentro del rango ideal!";
+    K().abrirHoja(`
+      <h2>${I("luna")} ¿Cuánto dormiste anoche?</h2>
+      <div class="contador"><span class="numero">${actual}</span><span class="texto-suave">horas</span></div>
+      <input type="range" min="3" max="12" step="0.5" value="${actual}" aria-label="Horas de sueño">
+      <p class="texto-suave centro" data-mensaje>${mensaje(actual)}</p>
+      <p class="aviso-medico">Recomendado para tu edad: de ${minimo} a ${maximo} horas.</p>
+      <button class="boton ancho" style="margin-top:14px" data-guardar>Guardar</button>`, (hoja) => {
+      const rango = hoja.querySelector("input");
+      rango.addEventListener("input", () => {
+        hoja.querySelector(".numero").textContent = rango.value;
+        hoja.querySelector("[data-mensaje]").textContent = mensaje(Number(rango.value));
+      });
+      hoja.querySelector("[data-guardar]").addEventListener("click", () => {
+        App.Registro.guardarSueno(Number(rango.value));
+        K().cerrarHoja();
+        K().avisar("Sueño registrado", "luna");
+        ctx.refrescar();
+      });
+    });
+  }
+
+  return Object.freeze({ mostrar });
+})();
+
+</script>
+  <script>
+/* ===== js/ui/vistas/comida.js ===== */
+/**
+ * @file js/ui/vistas/comida.js
+ * @module UI.Vistas.Comida
+ *
+ * Diario de alimentación: calorías y macronutrientes del día, comidas
+ * agrupadas por momento y formulario para agregar alimentos.
+ */
+window.App = window.App || {};
+App.Vistas = App.Vistas || {};
+
+App.Vistas.Comida = (function () {
+  "use strict";
+
+  const I = (n, c) => App.Iconos.svg(n, c);
+  const K = () => App.Componentes;
+
+  const MOMENTOS = [
+    { id: "desayuno", nombre: "Desayuno" }, { id: "almuerzo", nombre: "Almuerzo" },
+    { id: "cena", nombre: "Cena" },         { id: "snack", nombre: "Mecato / snack" },
+  ];
+
+  /** Color de cada grupo de alimentos (punto de color en la lista). */
+  const COLOR_GRUPO = { proteina: "--coral", cereal: "--amarillo", fruta: "--verde", verdura: "--verde",
+                        lacteo: "--cian", grasa: "--violeta", comida: "--naranja", bebida: "--azul", dulce: "--coral" };
+
+  /** Momento sugerido según la hora, para ahorrarle un clic al usuario. */
+  function momentoActual() {
+    const h = new Date().getHours();
+    if (h < 11) return "desayuno";
+    if (h < 16) return "almuerzo";
+    if (h < 21) return "cena";
+    return "snack";
+  }
+
+  function mostrar(raiz, ctx) {
+    const { plan } = ctx;
+    const registro = App.Registro.delDia();
+    const r = App.Registro.resumir(registro);
+    const pct = (v, m) => App.Calculos.porcentaje(v, m);
+
+    raiz.innerHTML = `
+      <header class="encabezado"><div><h1>Comida</h1><p>Lo que comes hoy</p></div>
+        <button class="boton-icono" data-agregar aria-label="Agregar comida">${I("mas")}</button></header>
+      <main class="contenido">
+        <section class="tarjeta">
+          ${K().barra({ etiqueta: `${K().numero(r.kcal)} kcal`, detalle: `meta ${K().numero(plan.kcal)}`,
+                        pct: pct(r.kcal, plan.kcal), color: r.kcal > plan.kcal ? "--coral" : "--verde" })}
+          <div class="macros">
+            ${macro("Proteína", r.proteina, plan.macros.proteina, "--coral")}
+            ${macro("Carbohidratos", r.carbos, plan.macros.carbos, "--amarillo")}
+            ${macro("Grasa", r.grasa, plan.macros.grasa, "--violeta")}
+          </div>
+        </section>
+        <button class="boton ancho" data-agregar>${I("mas")} Agregar comida</button>
+        ${MOMENTOS.map((m) => seccionMomento(m, registro.comidas.filter((c) => c.momento === m.id))).join("")}
+      </main>`;
+
+    raiz.addEventListener("click", function manejar(e) {
+      if (e.target.closest("[data-agregar]")) abrirAgregar(ctx);
+      const borrar = e.target.closest("[data-borrar]");
+      if (borrar) {
+        App.Registro.eliminar("comidas", borrar.dataset.borrar);
+        K().avisar("Comida eliminada", "basura");
+        ctx.refrescar();
+      }
+    });
+  }
+
+  function macro(nombre, valor, meta, color) {
+    return `<div class="macro"><strong>${valor} g</strong><small>${nombre} / ${meta} g</small>
+              <div class="barra"><span style="width:${App.Calculos.porcentaje(valor, meta)}%; background: var(${color})"></span></div></div>`;
+  }
+
+  function seccionMomento(momento, comidas) {
+    const total = comidas.reduce((s, c) => s + c.kcal, 0);
+    const filas = comidas.map((c) => `
+      <li><span class="punto-grupo" style="background: var(${COLOR_GRUPO[grupoDe(c.alimentoId)] || "--cian"})"></span>
+        <div class="info"><strong>${c.nombre}</strong><small>${K().numero(c.porciones)} porción(es)</small></div>
+        <span class="cifra">${c.kcal} kcal</span>
+        <button class="boton-icono" data-borrar="${c.id}" aria-label="Eliminar ${c.nombre}">${I("basura")}</button></li>`).join("");
+    return `
+      <h3 class="titulo-seccion">${momento.nombre} · ${K().numero(total)} kcal</h3>
+      <section class="tarjeta"><ul class="lista">${filas || `<li class="vacio">Sin registros todavía</li>`}</ul></section>`;
+  }
+
+  function grupoDe(id) {
+    const alimento = App.Alimentos.find((a) => a.id === id);
+    return alimento ? alimento.grupo : "";
+  }
+
+  // ---------------------------------------------------------------------------
+  // Hoja: agregar comida (buscar -> elegir -> porciones -> guardar)
+  // ---------------------------------------------------------------------------
+  function abrirAgregar(ctx) {
+    const estado = { momento: momentoActual(), alimento: null, porciones: 1, texto: "" };
+
+    K().abrirHoja(`
+      <h2>${I("comida")} Agregar comida</h2>
+      <div class="chips" data-momentos>
+        ${MOMENTOS.map((m) => `<button class="chip" data-momento="${m.id}">${m.nombre}</button>`).join("")}
+      </div>
+      <div class="campo buscador" style="margin-top:12px">${I("buscar")}
+        <input type="search" placeholder="Busca: arepa, pollo, banano..." aria-label="Buscar alimento"></div>
+      <div class="alimentos-resultado"></div>
+      <div data-porciones class="oculto">
+        <div class="contador">
+          <button class="boton-icono" data-porcion="-0.5" aria-label="Menos">${I("menos")}</button>
+          <span class="numero">1</span>
+          <button class="boton-icono" data-porcion="0.5" aria-label="Más">${I("mas")}</button>
+        </div>
+        <p class="centro texto-suave" data-detalle></p>
+      </div>
+      <button class="boton ancho" data-guardar disabled style="margin-top:12px">Agregar</button>`, (hoja) => {
+
+      const pintar = () => {
+        hoja.querySelectorAll("[data-momento]").forEach((b) =>
+          b.classList.toggle("activo", b.dataset.momento === estado.momento));
+
+        const texto = estado.texto.toLowerCase();
+        const lista = App.Alimentos.filter((a) => a.nombre.toLowerCase().includes(texto));
+        hoja.querySelector(".alimentos-resultado").innerHTML = lista.map((a) => `
+          <button class="alimento-opcion ${estado.alimento?.id === a.id ? "activa" : ""}" data-alimento="${a.id}">
+            <span><strong>${a.nombre}</strong><br><small class="texto-suave">${a.porcion}</small></span>
+            <span class="cifra">${a.kcal} kcal</span></button>`).join("")
+          || `<p class="vacio">No encontramos ese alimento</p>`;
+
+        const a = estado.alimento;
+        hoja.querySelector("[data-porciones]").classList.toggle("oculto", !a);
+        hoja.querySelector("[data-guardar]").disabled = !a;
+        if (a) {
+          hoja.querySelector(".numero").textContent = K().numero(estado.porciones);
+          hoja.querySelector("[data-detalle]").innerHTML =
+            `${K().numero(estado.porciones)} × ${a.porcion} = <strong>${Math.round(a.kcal * estado.porciones)} kcal</strong>`;
+        }
+      };
+
+      hoja.querySelector("input").addEventListener("input", (e) => { estado.texto = e.target.value; pintar(); });
+      hoja.addEventListener("click", (e) => {
+        const b = e.target.closest("button");
+        if (!b) return;
+        if (b.dataset.momento) estado.momento = b.dataset.momento;
+        if (b.dataset.alimento) { estado.alimento = App.Alimentos.find((x) => x.id === b.dataset.alimento); estado.porciones = 1; }
+        if (b.dataset.porcion) estado.porciones = Math.min(10, Math.max(0.5, estado.porciones + Number(b.dataset.porcion)));
+        if (b.hasAttribute("data-guardar") && estado.alimento) {
+          App.Registro.agregarComida(estado.alimento, estado.porciones, estado.momento);
+          K().cerrarHoja();
+          K().avisar(`${estado.alimento.nombre} agregado`);
+          ctx.refrescar();
+          return;
+        }
+        pintar();
+      });
+      pintar();
+    });
+  }
+
+  return Object.freeze({ mostrar, abrirAgregar });
+})();
+
+</script>
+  <script>
+/* ===== js/ui/vistas/actividad.js ===== */
+/**
+ * @file js/ui/vistas/actividad.js
+ * @module UI.Vistas.Actividad
+ *
+ * Registro de ejercicio: distancia y minutos del día frente a la meta,
+ * lista de actividades y formulario con cálculo de calorías EN VIVO.
+ */
+window.App = window.App || {};
+App.Vistas = App.Vistas || {};
+
+App.Vistas.Actividad = (function () {
+  "use strict";
+
+  const I = (n, c) => App.Iconos.svg(n, c);
+  const K = () => App.Componentes;
+
+  function mostrar(raiz, ctx) {
+    const { plan } = ctx;
+    const registro = App.Registro.delDia();
+    const r = App.Registro.resumir(registro);
+    const minutosMetaDia = Math.round(plan.minutosSemana / 7);
+
+    const filas = registro.ejercicios.map((e) => {
+      const tipo = App.Ejercicios.find((x) => x.id === e.ejercicioId);
+      return `
+        <li><span class="burbuja boton-icono" style="color: var(--amarillo)">${I(tipo ? tipo.icono : "actividad")}</span>
+          <div class="info"><strong>${e.nombre}</strong>
+            <small>${e.minutos} min${e.km ? ` · ${K().numero(e.km)} km` : ""}</small></div>
+          <span class="cifra" style="color: var(--naranja)">${e.kcal} kcal</span>
+          <button class="boton-icono" data-borrar="${e.id}" aria-label="Eliminar ${e.nombre}">${I("basura")}</button></li>`;
+    }).join("");
+
+    raiz.innerHTML = `
+      <header class="encabezado"><div><h1>Actividad</h1><p>Muévete a tu ritmo</p></div>
+        <button class="boton-icono" data-agregar aria-label="Agregar ejercicio">${I("mas")}</button></header>
+      <main class="contenido">
+        <section class="tarjeta">
+          ${K().barra({ etiqueta: `${K().numero(r.km)} km`, detalle: `meta ${plan.km} km`,
+                        pct: App.Calculos.porcentaje(r.km, plan.km), color: "--amarillo" })}
+          ${K().barra({ etiqueta: `${r.minutos} min`, detalle: `meta ${minutosMetaDia} min al día`,
+                        pct: App.Calculos.porcentaje(r.minutos, minutosMetaDia), color: "--cian" })}
+          ${K().barra({ etiqueta: `${r.quemadas} kcal`, detalle: "quemadas hoy",
+                        pct: App.Calculos.porcentaje(r.quemadas, 400), color: "--naranja" })}
+        </section>
+        <button class="boton ancho" data-agregar>${I("mas")} Registrar ejercicio</button>
+        <h3 class="titulo-seccion">Hoy</h3>
+        <section class="tarjeta"><ul class="lista">${filas || `<li class="vacio">Aún no registras actividad. ¡Una caminata cuenta!</li>`}</ul></section>
+        <p class="aviso-medico">Calorías estimadas con valores MET del Compendium of Physical Activities.</p>
+      </main>`;
+
+    raiz.addEventListener("click", (e) => {
+      if (e.target.closest("[data-agregar]")) abrirAgregar(ctx);
+      const borrar = e.target.closest("[data-borrar]");
+      if (borrar) {
+        App.Registro.eliminar("ejercicios", borrar.dataset.borrar);
+        K().avisar("Actividad eliminada", "basura");
+        ctx.refrescar();
+      }
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // Hoja: registrar ejercicio
+  // ---------------------------------------------------------------------------
+  function abrirAgregar(ctx) {
+    const estado = { ejercicio: App.Ejercicios[0], minutos: 30, km: 2 };
+
+    K().abrirHoja(`
+      <h2>${I("actividad")} Registrar ejercicio</h2>
+      <div class="opciones" data-tipos>
+        ${App.Ejercicios.map((e) => `
+          <button class="opcion" data-tipo="${e.id}" style="padding:10px">
+            <div class="burbuja" style="background: var(--naranja); width:32px; height:32px; margin-bottom:4px">${I(e.icono)}</div>
+            <strong style="font-size:.82rem">${e.nombre}</strong></button>`).join("")}
+      </div>
+      <div class="campo" style="margin-top:14px"><label>Duración: <strong data-minutos>30</strong> minutos</label>
+        <input type="range" min="5" max="180" step="5" value="30" data-rango="minutos" aria-label="Minutos"></div>
+      <div class="campo" data-campo-km><label>Distancia: <strong data-km>2</strong> km</label>
+        <input type="range" min="0.5" max="42" step="0.5" value="2" data-rango="km" aria-label="Kilómetros"></div>
+      <div class="estimado">Quemarás aproximadamente<br><strong data-kcal>0</strong> kcal</div>
+      <button class="boton ancho" data-guardar>Guardar actividad</button>`, (hoja) => {
+
+      const pintar = () => {
+        const { ejercicio, minutos, km } = estado;
+        hoja.querySelectorAll("[data-tipo]").forEach((b) => b.classList.toggle("activa", b.dataset.tipo === ejercicio.id));
+        hoja.querySelector("[data-minutos]").textContent = minutos;
+        hoja.querySelector("[data-km]").textContent = km;
+        hoja.querySelector("[data-campo-km]").classList.toggle("oculto", !ejercicio.conDistancia);
+        hoja.querySelector("[data-kcal]").textContent =
+          App.Calculos.caloriasEjercicio(ejercicio.met, ctx.perfil.peso, minutos);
+      };
+
+      hoja.querySelectorAll("[data-rango]").forEach((rango) =>
+        rango.addEventListener("input", () => { estado[rango.dataset.rango] = Number(rango.value); pintar(); }));
+
+      hoja.addEventListener("click", (e) => {
+        const b = e.target.closest("button");
+        if (!b) return;
+        if (b.dataset.tipo) { estado.ejercicio = App.Ejercicios.find((x) => x.id === b.dataset.tipo); pintar(); }
+        if (b.hasAttribute("data-guardar")) {
+          const antes = App.Registro.resumir(App.Registro.delDia()).km;
+          const r = App.Registro.resumir(
+            App.Registro.agregarEjercicio(estado.ejercicio, estado.minutos, estado.km, ctx.perfil.peso));
+          K().cerrarHoja();
+          if (antes < ctx.plan.km && r.km >= ctx.plan.km) { K().celebrar(); K().avisar("¡Meta de distancia cumplida!", "trofeo"); }
+          else K().avisar(`${estado.ejercicio.nombre} registrado`);
+          ctx.refrescar();
+        }
+      });
+      pintar();
+    });
+  }
+
+  return Object.freeze({ mostrar, abrirAgregar });
+})();
+
+</script>
+  <script>
+/* ===== js/ui/vistas/plan.js ===== */
+/**
+ * @file js/ui/vistas/plan.js
+ * @module UI.Vistas.Plan
+ *
+ * Plan personalizado: IMC, metas diarias, proyección al peso meta,
+ * qué comer, qué moderar, consejos y cómo se hicieron los cálculos.
+ */
+window.App = window.App || {};
+App.Vistas = App.Vistas || {};
+
+App.Vistas.Plan = (function () {
+  "use strict";
+
+  const I = (n, c) => App.Iconos.svg(n, c);
+  const K = () => App.Componentes;
+
+  /** Posición del marcador en la escala de IMC (de 15 a 40 → 0 % a 100 %). */
+  function posicionIMC(imc) {
+    return Math.min(100, Math.max(0, ((imc - 15) / 25) * 100));
+  }
+
+  /** Fecha estimada en texto: "15 de marzo de 2027". */
+  function fechaEnDias(dias) {
+    const fecha = new Date();
+    fecha.setDate(fecha.getDate() + dias);
+    return fecha.toLocaleDateString("es-CO", { day: "numeric", month: "long", year: "numeric" });
+  }
+
+  function mostrar(raiz, ctx) {
+    const { perfil, plan } = ctx;
+    const p = plan.proyeccion;
+    const colorIMC = { bien: "--verde", alerta: "--amarillo", riesgo: "--coral" }[plan.clasificacion.nivel];
+
+    const meta = (icono, color, valor, texto) =>
+      `<div class="meta"><span style="color: var(${color})">${I(icono)}</span><strong>${valor}</strong><small>${texto}</small></div>`;
+    const etiquetas = (lista, clase) =>
+      lista.map((a) => `<span class="etiqueta-comida ${clase}">${a.nombre}</span>`).join("");
+
+    const proyeccion = !p.posible ? `<p class="texto-suave">${p.mensaje}</p>`
+      : p.dias === 0 ? `<p>${p.mensaje}</p>`
+      : `<p>De <strong>${perfil.peso} kg</strong> a <strong>${perfil.pesoMeta} kg</strong>
+           a un ritmo de <strong>${p.kgPorSemana} kg por semana</strong>.</p>
+         <p style="margin-top:8px">${I("calendario")} Fecha estimada: <strong>${fechaEnDias(p.dias)}</strong> (${p.dias} días)</p>`;
+
+    raiz.innerHTML = `
+      <header class="encabezado"><div><h1>Mi plan</h1><p>Hecho a tu medida</p></div></header>
+      <main class="contenido">
+        <section class="tarjeta" style="background: var(${plan.objetivo.color}); border:none; color:#0B0E1E">
+          <h2 style="margin:0">${I(plan.objetivo.icono, "grande")} ${plan.objetivo.nombre}</h2>
+          <p style="margin-top:6px; font-weight:600">Nivel de actividad: ${plan.nivel.nombre}</p>
+        </section>
+
+        <section class="tarjeta">
+          <h2>${I("bascula")} Índice de masa corporal</h2>
+          <p><strong style="font-size:1.8rem">${plan.imc}</strong>
+             <span style="color: var(${colorIMC}); font-weight:800"> · ${plan.clasificacion.etiqueta}</span></p>
+          <div class="escala-imc"><span class="marcador" style="left:${posicionIMC(plan.imc)}%"></span></div>
+          <div class="escala-etiquetas"><span>15</span><span>18,5</span><span>25</span><span>30</span><span>40</span></div>
+        </section>
+
+        <h3 class="titulo-seccion">Tus metas diarias</h3>
+        <section class="metas">
+          ${meta("fuego", "--coral", `${K().numero(plan.kcal)} kcal`, "Calorías al día")}
+          ${meta("pesa", "--violeta", `${plan.macros.proteina} g`, "Proteína al día")}
+          ${meta("agua", "--cian", `${plan.agua.litros} L`, `${plan.agua.vasos} vasos de agua`)}
+          ${meta("caminar", "--amarillo", `${plan.km} km`, "Caminar o trotar")}
+          ${meta("luna", "--azul", `${plan.sueno.minimo} a ${plan.sueno.maximo} h`, "Horas de sueño")}
+          ${meta("actividad", "--verde", `${plan.minutosSemana} min`, "Actividad por semana")}
+        </section>
+        ${plan.kcalLimitadas ? `<p class="aviso-medico">${I("info")} Ajustamos tus calorías al mínimo seguro. Para bajar más rápido, consulta a un profesional.</p>` : ""}
+
+        <h3 class="titulo-seccion">Reparto de tu energía</h3>
+        <section class="tarjeta">
+          ${K().barra({ etiqueta: "Carbohidratos", detalle: `${plan.macros.carbos} g`, color: "--amarillo",
+                        pct: App.Calculos.porcentaje(plan.macros.carbos * 4, plan.kcal) })}
+          ${K().barra({ etiqueta: "Proteína", detalle: `${plan.macros.proteina} g`, color: "--coral",
+                        pct: App.Calculos.porcentaje(plan.macros.proteina * 4, plan.kcal) })}
+          ${K().barra({ etiqueta: "Grasa", detalle: `${plan.macros.grasa} g`, color: "--violeta",
+                        pct: App.Calculos.porcentaje(plan.macros.grasa * 9, plan.kcal) })}
+        </section>
+
+        <h3 class="titulo-seccion">Camino a tu peso meta</h3>
+        <section class="tarjeta">${proyeccion}</section>
+
+        <h3 class="titulo-seccion">Qué comer más</h3>
+        <section class="tarjeta"><div class="etiquetas-comida">${etiquetas(plan.comer, "si")}</div></section>
+        <h3 class="titulo-seccion">Qué moderar</h3>
+        <section class="tarjeta"><div class="etiquetas-comida">${etiquetas(plan.evitar, "no")}</div></section>
+
+        <h3 class="titulo-seccion">Consejos para ti</h3>
+        <section class="tarjeta"><ul class="lista consejos">
+          ${plan.consejos.map((c) => `<li>${I("check")}<span>${c}</span></li>`).join("")}</ul></section>
+
+        <h3 class="titulo-seccion">¿Cómo lo calculamos?</h3>
+        <section class="tarjeta texto-suave" style="font-size:.85rem; line-height:1.5">
+          <p>Tasa metabólica basal (Mifflin-St Jeor): <strong>${K().numero(plan.tmb)} kcal</strong></p>
+          <p>× factor de actividad ${plan.nivel.factor} = gasto diario <strong>${K().numero(plan.get)} kcal</strong></p>
+          <p>Ajuste por objetivo: <strong>${plan.objetivo.ajusteKcal > 0 ? "+" : ""}${plan.objetivo.ajusteKcal} kcal</strong></p>
+          <p>Agua: 35 ml por kg de peso. Proteína: ${plan.objetivo.proteinaPorKg} g por kg.</p>
+        </section>
+        <p class="aviso-medico">Estas recomendaciones son orientativas. Si tienes una condición médica, consulta a tu médico o nutricionista.</p>
+      </main>`;
+  }
+
+  return Object.freeze({ mostrar });
+})();
+
+</script>
+  <script>
+/* ===== js/ui/vistas/progreso.js ===== */
+/**
+ * @file js/ui/vistas/progreso.js
+ * @module UI.Vistas.Progreso
+ *
+ * Historial de los últimos 7 días: racha, promedios y gráficas de barras
+ * hechas solo con HTML y CSS (sin librerías externas).
+ */
+window.App = window.App || {};
+App.Vistas = App.Vistas || {};
+
+App.Vistas.Progreso = (function () {
+  "use strict";
+
+  const I = (n, c) => App.Iconos.svg(n, c);
+  const K = () => App.Componentes;
+  const DIAS = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+
+  /**
+   * Gráfica de barras.
+   * @param {Array<{fecha:Date, resumen:object}>} dias
+   * @param {(resumen:object) => number} valor qué dato graficar
+   * @param {number} meta dibuja una línea punteada a esa altura
+   * @param {string} color variable CSS
+   */
+  function grafica(dias, valor, meta, color) {
+    const maximo = Math.max(meta * 1.25, ...dias.map((d) => valor(d.resumen)), 1);
+    const alturaMeta = (meta / maximo) * 100;
+    const columnas = dias.map((d, i) => {
+      const v = valor(d.resumen);
+      const esHoy = i === dias.length - 1;
+      return `<div class="columna" title="${K().numero(v)}">
+                <span class="pilar" style="height:0%; background: var(${color}); opacity:${esHoy ? 1 : 0.7}"
+                      data-altura="${(v / maximo) * 100}"></span>
+                <span class="dia" style="${esHoy ? "color: var(--texto)" : ""}">${esHoy ? "Hoy" : DIAS[d.fecha.getDay()]}</span>
+              </div>`;
+    }).join("");
+    return `<div class="grafica">
+              <div class="linea-meta" style="bottom: calc(${alturaMeta}% * .84 + 22px)"><span>meta</span></div>
+              ${columnas}</div>`;
+  }
+
+  function mostrar(raiz, ctx) {
+    const { plan } = ctx;
+    const dias = App.Registro.ultimosDias(7);
+    const conComida = dias.filter((d) => d.resumen.kcal > 0);
+    const promedioKcal = conComida.length
+      ? Math.round(conComida.reduce((s, d) => s + d.resumen.kcal, 0) / conComida.length) : 0;
+    const minutosSemana = dias.reduce((s, d) => s + d.resumen.minutos, 0);
+    const pocosDatos = conComida.length < 2;
+
+    raiz.innerHTML = `
+      <header class="encabezado"><div><h1>Progreso</h1><p>Tus últimos 7 días</p></div></header>
+      <main class="contenido">
+        <section class="tarjeta tarjeta-destacada estadisticas">
+          <div><strong>${App.Registro.racha()}</strong><small class="texto-suave">días de racha</small></div>
+          <div><strong>${K().numero(promedioKcal)}</strong><small class="texto-suave">kcal promedio</small></div>
+          <div><strong>${minutosSemana}</strong><small class="texto-suave">min de ejercicio</small></div>
+        </section>
+
+        ${pocosDatos ? `
+        <section class="tarjeta centro">
+          <p class="texto-suave" style="margin-bottom:12px">${I("info")} Aún hay pocos datos. Registra varios días o carga un ejemplo para ver las gráficas.</p>
+          <button class="boton secundario" data-ejemplo>Cargar datos de ejemplo</button>
+        </section>` : ""}
+
+        <section class="tarjeta"><h2>${I("fuego")} Calorías</h2>
+          ${grafica(dias, (r) => r.kcal, plan.kcal, "--coral")}</section>
+        <section class="tarjeta"><h2>${I("agua")} Vasos de agua</h2>
+          ${grafica(dias, (r) => r.vasosAgua, plan.agua.vasos, "--cian")}</section>
+        <section class="tarjeta"><h2>${I("luna")} Horas de sueño</h2>
+          ${grafica(dias, (r) => r.horasSueno || 0, plan.sueno.minimo, "--violeta")}</section>
+        <section class="tarjeta"><h2>${I("actividad")} Minutos activos</h2>
+          ${K().barra({ etiqueta: `${minutosSemana} de ${plan.minutosSemana} min`, detalle: "esta semana",
+                        pct: App.Calculos.porcentaje(minutosSemana, plan.minutosSemana), color: "--verde" })}
+          <p class="texto-suave" style="font-size:.85rem">${minutosSemana >= plan.minutosSemana
+            ? "¡Cumpliste la recomendación semanal de la OMS!"
+            : `Te faltan ${plan.minutosSemana - minutosSemana} minutos para la meta semanal.`}</p></section>
+      </main>`;
+
+    // Las barras crecen desde 0 hasta su altura
+    requestAnimationFrame(() => requestAnimationFrame(() =>
+      raiz.querySelectorAll(".pilar").forEach((p) => { p.style.height = `${p.dataset.altura}%`; })));
+
+    const ejemplo = raiz.querySelector("[data-ejemplo]");
+    if (ejemplo) ejemplo.addEventListener("click", () => {
+      App.Registro.cargarEjemplo(ctx.perfil.peso);
+      K().avisar("Datos de ejemplo cargados");
+      ctx.refrescar();
+    });
+  }
+
+  return Object.freeze({ mostrar });
+})();
+
+</script>
+  <script>
+/* ===== js/ui/vistas/perfil.js ===== */
+/**
+ * @file js/ui/vistas/perfil.js
+ * @module UI.Vistas.Perfil
+ *
+ * Hoja del perfil: datos del usuario, editar, cargar ejemplo y borrar todo.
+ */
+window.App = window.App || {};
+App.Vistas = App.Vistas || {};
+
+App.Vistas.Perfil = (function () {
+  "use strict";
+
+  const I = (n, c) => App.Iconos.svg(n, c);
+  const K = () => App.Componentes;
+
+  function abrir(ctx) {
+    const { perfil, plan } = ctx;
+    const fila = (texto, valor) =>
+      `<li><div class="info"><small>${texto}</small><strong>${valor}</strong></div></li>`;
+
+    K().abrirHoja(`
+      <h2>${I("usuario")} ${K().escapar(perfil.nombre)}</h2>
+      <ul class="lista">
+        ${fila("Edad", `${perfil.edad} años`)}
+        ${fila("Estatura y peso", `${perfil.altura} cm · ${perfil.peso} kg`)}
+        ${fila("Peso meta", `${perfil.pesoMeta} kg`)}
+        ${fila("Objetivo", plan.objetivo.nombre)}
+        ${fila("Nivel de actividad", plan.nivel.nombre)}
+      </ul>
+      <div style="display:grid; gap:10px; margin-top:14px">
+        <button class="boton ancho" data-op="editar">Editar mi perfil</button>
+        <button class="boton secundario ancho" data-op="ejemplo">Cargar 6 días de ejemplo</button>
+        <button class="boton peligro ancho" data-op="borrar">${I("basura")} Borrar todos mis datos</button>
+      </div>`, (hoja) => {
+      hoja.addEventListener("click", (e) => {
+        const op = e.target.closest("[data-op]")?.dataset.op;
+        if (op === "editar") { K().cerrarHoja(); ctx.editarPerfil(); }
+        if (op === "ejemplo") {
+          App.Registro.cargarEjemplo(perfil.peso);
+          K().cerrarHoja(); K().avisar("Datos de ejemplo cargados"); ctx.navegar("progreso");
+        }
+        if (op === "borrar" && window.confirm("¿Seguro? Se borrará tu perfil y todo tu historial.")) {
+          App.Almacen.borrarTodo();
+          K().cerrarHoja();
+          ctx.reiniciar();
+        }
+      });
+    });
+  }
+
+  return Object.freeze({ abrir });
+})();
+
+</script>
+  <!-- 4. Arranque -->
+  <script>
+/* ===== js/app.js ===== */
+/**
+ * @file js/app.js
+ * @module App (punto de entrada)
+ *
+ * Controlador principal. Responsabilidades:
+ *   1. Al abrir: si no hay perfil, muestra la bienvenida; si lo hay, el inicio.
+ *   2. Navegación entre pantallas con la barra inferior (rutas tipo #inicio).
+ *   3. Recalcular el plan cuando cambia el perfil.
+ *   4. Registrar el service worker para que la app funcione sin internet.
+ *
+ * Flujo de datos:
+ *   Usuario toca algo → la vista llama a App.Registro (lógica)
+ *   → App.Almacen guarda → la vista llama ctx.refrescar() → se vuelve a pintar.
+ */
+window.App = window.App || {};
+
+(function () {
+  "use strict";
+
+  const I = (n, c) => App.Iconos.svg(n, c);
+
+  /** Pantallas de la barra inferior: ruta -> {texto, icono, vista} */
+  const RUTAS = {
+    inicio:    { texto: "Inicio",    icono: "inicio",    vista: () => App.Vistas.Inicio },
+    comida:    { texto: "Comida",    icono: "comida",    vista: () => App.Vistas.Comida },
+    actividad: { texto: "Actividad", icono: "actividad", vista: () => App.Vistas.Actividad },
+    plan:      { texto: "Plan",      icono: "plan",      vista: () => App.Vistas.Plan },
+    progreso:  { texto: "Progreso",  icono: "progreso",  vista: () => App.Vistas.Progreso },
+  };
+
+  const estado = { perfil: null, plan: null, ruta: "inicio" };
+  let pantalla;   // <div id="pantalla">
+  let nav;        // <nav class="nav">
+
+  /**
+   * Contexto que reciben las vistas: datos actuales y acciones permitidas.
+   * Así las vistas no dependen del controlador directamente.
+   */
+  function contexto() {
+    return {
+      perfil: estado.perfil,
+      plan: estado.plan,
+      refrescar: pintar,
+      // pushState cambia la dirección (#ruta) sin recargar; el botón "atrás" usa popstate
+      navegar: (ruta) => { history.pushState(null, "", `#${ruta}`); irA(ruta); },
+      editarPerfil: () => mostrarBienvenida(estado.perfil),
+      reiniciar: iniciar,
+    };
+  }
+
+  /** Guarda el perfil, recalcula el plan y va al inicio. */
+  function establecerPerfil(perfil) {
+    App.Almacen.guardarPerfil(perfil);
+    estado.perfil = perfil;
+    estado.plan = App.Plan.generar(perfil);
+  }
+
+  function mostrarBienvenida(perfilActual) {
+    nav.classList.add("oculto");
+    App.Vistas.Bienvenida.mostrar(pantalla, perfilActual, (perfil) => {
+      establecerPerfil(perfil);
+      App.Componentes.avisar(perfilActual ? "Perfil actualizado" : `¡Bienvenido, ${App.Componentes.escapar(perfil.nombre)}!`);
+      if (!perfilActual) App.Componentes.celebrar();
+      nav.classList.remove("oculto");
+      irA("inicio");
+    });
+  }
+
+  function irA(ruta) {
+    estado.ruta = RUTAS[ruta] ? ruta : "inicio";
+    pintar();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  /**
+   * Pinta la pantalla actual. Cada vez se crea un contenedor NUEVO:
+   * así los eventos de la pintura anterior desaparecen con ella y no se duplican.
+   */
+  function pintar() {
+    if (!estado.perfil) return;
+    const vista = document.createElement("div");
+    pantalla.replaceChildren(vista);
+    RUTAS[estado.ruta].vista().mostrar(vista, contexto());
+    nav.querySelectorAll("button").forEach((b) => b.classList.toggle("activo", b.dataset.ruta === estado.ruta));
+  }
+
+  function construirNav() {
+    nav.innerHTML = Object.entries(RUTAS).map(([ruta, r]) =>
+      `<button data-ruta="${ruta}" aria-label="${r.texto}">${I(r.icono)}<span>${r.texto}</span></button>`).join("");
+    nav.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-ruta]");
+      if (b) contexto().navegar(b.dataset.ruta);
+    });
+  }
+
+  /** Punto de arranque (también se usa después de "Borrar mis datos"). */
+  function iniciar() {
+    const perfil = App.Almacen.obtenerPerfil();
+    if (!perfil) { estado.perfil = null; mostrarBienvenida(null); return; }
+    try {
+      establecerPerfil(perfil);
+    } catch (error) {
+      // Perfil dañado o de una versión anterior: se vuelve a pedir
+      mostrarBienvenida(null);
+      return;
+    }
+    nav.classList.remove("oculto");
+    irA(window.location.hash.slice(1) || "inicio");
+  }
+
+  /** Permite usar la app sin internet cuando se abre desde una dirección web. */
+  function registrarServiceWorker() {
+    const esWeb = location.protocol === "https:" || location.hostname === "localhost";
+    if ("serviceWorker" in navigator && esWeb) {
+      navigator.serviceWorker.register("sw.js").catch(() => { /* sin modo offline, la app sigue igual */ });
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("sin-js")?.remove();   // JavaScript sí funciona: se quita el respaldo
+    pantalla = document.getElementById("pantalla");
+    nav = document.getElementById("nav");
+    construirNav();
+
+    // Cerrar la hoja tocando el fondo oscuro
+    document.getElementById("velo").addEventListener("click", App.Componentes.cerrarHoja);
+    // Botón "atrás" del celular
+    window.addEventListener("popstate", () => irA(window.location.hash.slice(1)));
+
+    iniciar();
+    registrarServiceWorker();
+  });
+})();
+
+</script>
+</body>
+</html>

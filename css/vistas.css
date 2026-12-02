@@ -1,0 +1,86 @@
+/* ==========================================================================
+   css/vistas.css
+   Estilos propios de cada pantalla.
+   ========================================================================== */
+
+/* ---------- Bienvenida (configuración inicial) ---------- */
+.bienvenida { padding: calc(30px + env(safe-area-inset-top)) 20px 30px; }
+.logo { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+.logo .marca { width: 52px; height: 52px; border-radius: 16px; background: var(--degradado);
+               display: grid; place-items: center; box-shadow: var(--sombra); animation: latido 1.6s infinite; }
+.logo h1 { font-size: 1.6rem; font-weight: 900; }
+@keyframes latido { 0%,100% { transform: scale(1); } 15% { transform: scale(1.1); } 30% { transform: scale(1); } }
+
+.pasos { display: flex; gap: 6px; margin-bottom: 20px; }
+.pasos span { flex: 1; height: 6px; border-radius: 99px; background: var(--superficie-2); transition: background .3s; }
+.pasos span.hecho { background: var(--degradado); }
+.paso h2 { font-size: 1.35rem; margin-bottom: 4px; }
+.paso > p { color: var(--texto-suave); margin-bottom: 18px; }
+.botones-paso { display: flex; gap: 10px; margin-top: 18px; }
+.botones-paso .boton { flex: 1; }
+
+.selector-sexo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* ---------- Inicio ---------- */
+.resumen-kcal { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.resumen-kcal .grande { font-size: 2.3rem; font-weight: 900; line-height: 1; }
+.ecuacion { display: flex; justify-content: space-between; margin-top: 14px; font-size: .8rem; text-align: center; }
+.ecuacion strong { display: block; font-size: 1.05rem; }
+
+.consejo { display: flex; gap: 12px; align-items: flex-start; }
+.consejo .burbuja { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; flex-shrink: 0; }
+
+/* Vasos de agua */
+.vasos { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 14px; }
+.vaso { width: 26px; height: 34px; border: 2px solid var(--azul); border-radius: 4px 4px 8px 8px; position: relative; overflow: hidden; }
+.vaso.lleno::after { content: ""; position: absolute; inset: 30% 0 0; background: var(--degradado-agua); animation: llenar .4s ease; }
+@keyframes llenar { from { transform: translateY(100%); } }
+
+/* ---------- Comida ---------- */
+.alimentos-resultado { max-height: 240px; overflow-y: auto; margin-top: 10px; }
+.alimento-opcion { width: 100%; text-align: left; display: flex; justify-content: space-between; align-items: center;
+                   padding: 12px; border-radius: var(--radio-sm); margin-bottom: 6px; background: var(--superficie-2); }
+.alimento-opcion.activa { outline: 2px solid var(--violeta); }
+.punto-grupo { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+.macros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center; }
+.macro strong { display: block; font-size: 1.1rem; }
+.macro small { color: var(--texto-suave); font-size: .75rem; }
+.macro .barra { margin-top: 6px; height: 6px; }
+
+/* ---------- Actividad ---------- */
+.estimado { text-align: center; padding: 14px; border-radius: var(--radio-sm); background: var(--superficie-2); margin-bottom: 14px; }
+.estimado strong { font-size: 1.8rem; color: var(--naranja); }
+
+/* ---------- Plan ---------- */
+.escala-imc { position: relative; height: 12px; border-radius: 99px; margin: 22px 0 6px;
+              background: linear-gradient(90deg, var(--cian) 0 14%, var(--verde) 14% 40%, var(--amarillo) 40% 60%, var(--coral) 60%); }
+.escala-imc .marcador { position: absolute; top: -8px; width: 4px; height: 28px; border-radius: 4px; background: #fff;
+                         box-shadow: 0 0 10px #fff; transform: translateX(-50%); transition: left 1s ease; }
+.escala-etiquetas { display: flex; justify-content: space-between; font-size: .7rem; color: var(--texto-suave); }
+
+.metas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.meta { background: var(--superficie-2); border-radius: var(--radio-sm); padding: 12px; }
+.meta .icono { margin-bottom: 6px; }
+.meta strong { display: block; font-size: 1.2rem; }
+.meta small { color: var(--texto-suave); font-size: .75rem; }
+
+.etiquetas-comida { display: flex; flex-wrap: wrap; gap: 8px; }
+.etiqueta-comida { padding: 7px 12px; border-radius: 999px; font-size: .82rem; font-weight: 700; }
+.etiqueta-comida.si { background: rgba(46,229,157,.15); color: var(--verde); border: 1px solid rgba(46,229,157,.4); }
+.etiqueta-comida.no { background: rgba(255,92,108,.12); color: var(--coral); border: 1px solid rgba(255,92,108,.4); }
+
+.consejos li { display: flex; gap: 10px; padding: 8px 0; font-size: .92rem; line-height: 1.4; }
+.consejos .icono { color: var(--verde); margin-top: 1px; }
+
+/* ---------- Progreso ---------- */
+.grafica { display: flex; align-items: flex-end; gap: 8px; height: 160px; padding-top: 10px; position: relative; }
+.grafica .columna { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 6px; }
+.grafica .pilar { width: 100%; max-width: 30px; border-radius: 8px 8px 4px 4px; transition: height .9s cubic-bezier(.2,.8,.2,1); min-height: 3px; }
+.grafica .dia { font-size: .7rem; color: var(--texto-suave); font-weight: 700; }
+.grafica .linea-meta { position: absolute; left: 0; right: 0; border-top: 2px dashed var(--texto-suave); opacity: .6; }
+.grafica .linea-meta span { position: absolute; right: 0; top: -18px; font-size: .65rem; color: var(--texto-suave); }
+
+.estadisticas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center; }
+.estadisticas strong { display: block; font-size: 1.4rem; }
+.estadisticas small { font-size: .72rem; color: var(--texto-suave); }
