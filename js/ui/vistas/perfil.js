@@ -13,6 +13,9 @@ App.Vistas.Perfil = (function () {
   const I = (n, c) => App.Iconos.svg(n, c);
   const K = () => App.Componentes;
 
+  /** Repositorio público con el código fuente organizado por módulos. */
+  const REPOSITORIO = "https://github.com/proyectossoftware4-arch/pulso-vital";
+
   function abrir(ctx) {
     const { perfil, plan } = ctx;
     const fila = (texto, valor) =>
@@ -31,7 +34,9 @@ App.Vistas.Perfil = (function () {
         <button class="boton ancho" data-op="editar">Editar mi perfil</button>
         <button class="boton secundario ancho" data-op="ejemplo">Cargar 6 días de ejemplo</button>
         <button class="boton peligro ancho" data-op="borrar">${I("basura")} Borrar todos mis datos</button>
-      </div>`, (hoja) => {
+      </div>
+      <p class="aviso-medico" style="margin-top:14px">
+        <a href="${REPOSITORIO}" target="_blank" rel="noopener" style="color: var(--cian)">Ver el código fuente en GitHub</a></p>`, (hoja) => {
       hoja.addEventListener("click", (e) => {
         const op = e.target.closest("[data-op]")?.dataset.op;
         if (op === "editar") { K().cerrarHoja(); ctx.editarPerfil(); }
